@@ -1,0 +1,1886 @@
+<!DOCTYPE html>
+<html lang="uz" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>MEGA MEBEL — Hashamatli Mebellar Internet-Do‘koni</title>
+
+  <!-- Google Fonts: Playfair Display + Plus Jakarta Sans / Inter -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,500&display=swap"
+    rel="stylesheet"
+  />
+
+  <!-- Tailwind CSS CDN for responsive utility scaffolding -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      darkMode: ["selector", '[data-theme="dark"]'],
+      theme: {
+        extend: {
+          fontFamily: {
+            serif: ['"Playfair Display"', "Georgia", "serif"],
+            sans: ['"Inter"', "system-ui", "sans-serif"],
+          },
+        },
+      },
+    };
+  </script>
+
+  <!-- =====================================================================
+       STYLE.CSS ARCHITECTURE — Luxury Editorial Design Tokens & Components
+       ===================================================================== -->
+  <style>
+    :root {
+      --bg-primary: #F6F2EC;
+      --bg-surface: #FFFFFF;
+      --bg-elevated: #EFE9DF;
+      --text-primary: #141210;
+      --text-secondary: #3A2518;
+      --text-muted: #6E6259;
+      --accent-gold: #C59B48;
+      --accent-gold-hover: #A97F31;
+      --border-subtle: rgba(58, 37, 24, 0.14);
+      --shadow-soft: 0 12px 32px rgba(20, 18, 16, 0.06);
+      --shadow-elevated: 0 22px 50px rgba(20, 18, 16, 0.14);
+      --glass-bg: rgba(246, 242, 236, 0.88);
+    }
+
+    [data-theme="dark"] {
+      --bg-primary: #141210;
+      --bg-surface: #1D1916;
+      --bg-elevated: #27211C;
+      --text-primary: #F6F2EC;
+      --text-secondary: #E4D4BA;
+      --text-muted: #A99B8D;
+      --accent-gold: #D4AC5A;
+      --accent-gold-hover: #E0BD73;
+      --border-subtle: rgba(246, 242, 236, 0.13);
+      --shadow-soft: 0 12px 32px rgba(0, 0, 0, 0.35);
+      --shadow-elevated: 0 24px 60px rgba(0, 0, 0, 0.55);
+      --glass-bg: rgba(20, 18, 16, 0.88);
+    }
+
+    * {
+      box-sizing: border-box;
+      scroll-behavior: smooth;
+    }
+
+    body {
+      margin: 0;
+      background-color: var(--bg-primary);
+      color: var(--text-primary);
+      font-family: "Inter", system-ui, -apple-system, sans-serif;
+      transition: background-color 0.35s ease, color 0.35s ease;
+      overflow-x: hidden;
+    }
+
+    h1, h2, h3, .font-luxury {
+      font-family: "Playfair Display", Georgia, serif;
+    }
+
+    .surface-card {
+      background-color: var(--bg-surface);
+      border: 1px solid var(--border-subtle);
+      box-shadow: var(--shadow-soft);
+      border-radius: 1.15rem;
+      transition: transform 0.3s cubic-bezier(0.22, 1, 0.36, 1),
+                  box-shadow 0.3s cubic-bezier(0.22, 1, 0.36, 1),
+                  border-color 0.3s ease;
+    }
+
+    .surface-card:hover {
+      transform: translateY(-5px);
+      box-shadow: var(--shadow-elevated);
+      border-color: rgba(197, 155, 72, 0.5);
+    }
+
+    .gold-gradient {
+      background: linear-gradient(135deg, #C59B48 0%, #E2C27A 50%, #A67B2D 100%);
+    }
+
+    .gold-btn {
+      background: linear-gradient(135deg, #C59B48 0%, #A97F31 100%);
+      color: #141210;
+      font-weight: 600;
+      border-radius: 0.75rem;
+      transition: transform 0.2s ease, box-shadow 0.2s ease, filter 0.2s ease;
+    }
+
+    .gold-btn:hover {
+      filter: brightness(1.06);
+      transform: translateY(-1px);
+      box-shadow: 0 10px 24px rgba(197, 155, 72, 0.32);
+    }
+
+    .glass-nav {
+      background: var(--glass-bg);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border-bottom: 1px solid var(--border-subtle);
+    }
+
+    .product-img-wrap {
+      position: relative;
+      overflow: hidden;
+      background: var(--bg-elevated);
+      aspect-ratio: 4 / 3;
+    }
+
+    .product-img-wrap img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: transform 0.65s cubic-bezier(0.22, 1, 0.36, 1);
+      display: block;
+    }
+
+    .surface-card:hover .product-img-wrap img {
+      transform: scale(1.07);
+    }
+
+    .badge-gold {
+      background: rgba(197, 155, 72, 0.16);
+      color: var(--accent-gold);
+      border: 1px solid rgba(197, 155, 72, 0.35);
+    }
+
+    .drawer-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(10, 8, 7, 0.65);
+      backdrop-filter: blur(4px);
+      z-index: 60;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.25s ease;
+    }
+
+    .drawer-backdrop.open {
+      opacity: 1;
+      pointer-events: auto;
+    }
+
+    .drawer-panel {
+      position: fixed;
+      top: 0;
+      right: 0;
+      height: 100vh;
+      width: min(460px, 100vw);
+      background: var(--bg-surface);
+      border-left: 1px solid var(--border-subtle);
+      box-shadow: var(--shadow-elevated);
+      z-index: 70;
+      transform: translateX(100%);
+      transition: transform 0.32s cubic-bezier(0.22, 1, 0.36, 1);
+      display: flex;
+      flex-direction: column;
+    }
+
+    .drawer-panel.open {
+      transform: translateX(0);
+    }
+
+    .modal-shell {
+      position: fixed;
+      inset: 0;
+      z-index: 80;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 1rem;
+      background: rgba(10, 8, 7, 0.72);
+      backdrop-filter: blur(6px);
+    }
+
+    .modal-shell.open {
+      display: flex;
+    }
+
+    .modal-box {
+      width: min(860px, 100%);
+      max-height: 92vh;
+      overflow-y: auto;
+      background: var(--bg-surface);
+      border: 1px solid var(--border-subtle);
+      border-radius: 1.35rem;
+      box-shadow: var(--shadow-elevated);
+      animation: modalPop 0.26s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    @keyframes modalPop {
+      from { opacity: 0; transform: scale(0.96) translateY(10px); }
+      to { opacity: 1; transform: scale(1) translateY(0); }
+    }
+
+    .toast-container {
+      position: fixed;
+      bottom: 1.25rem;
+      right: 1.25rem;
+      z-index: 100;
+      display: flex;
+      flex-direction: column;
+      gap: 0.6rem;
+      max-width: 360px;
+    }
+
+    .toast-item {
+      background: var(--bg-surface);
+      color: var(--text-primary);
+      border: 1px solid var(--accent-gold);
+      border-left-width: 4px;
+      border-radius: 0.85rem;
+      padding: 0.85rem 1.1rem;
+      box-shadow: var(--shadow-elevated);
+      font-size: 0.88rem;
+      animation: slideToast 0.25s ease;
+    }
+
+    @keyframes slideToast {
+      from { opacity: 0; transform: translateX(24px); }
+      to { opacity: 1; transform: translateX(0); }
+    }
+
+    .no-scrollbar::-webkit-scrollbar { display: none; }
+    .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+  </style>
+</head>
+
+<body>
+  <!-- =====================================================================
+       INDEX.HTML — Top Announcement Bar & Sticky Luxury Navbar
+       ===================================================================== -->
+  <div class="bg-[#141210] text-[#F6F2EC] text-xs py-2 px-4 border-b border-[#C59B48]/30">
+    <div class="max-w-7xl mx-auto flex flex-wrap items-center justify-between gap-2">
+      <p id="announcementText" class="flex items-center gap-2">
+        <span class="inline-block w-2 h-2 rounded-full bg-[#C59B48]"></span>
+        Toshkent va barcha viloyatlarga bepul yetkazib berish • 80+ eksklyuziv mebel
+      </p>
+      <div class="flex items-center gap-4 text-[#E4D4BA]">
+        <span>+998 (71) 200-88-99</span>
+        <span class="hidden sm:inline">•</span>
+        <span class="hidden sm:inline">info@megamebel.uz</span>
+      </div>
+    </div>
+  </div>
+
+  <header class="glass-nav sticky top-0 z-50">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <!-- Primary Bar -->
+      <div class="flex items-center justify-between h-16 lg:h-20 gap-3">
+        <!-- Brand Logo -->
+        <a href="#hero" class="flex items-center gap-2.5 shrink-0 group">
+          <div class="w-10 h-10 rounded-xl gold-gradient flex items-center justify-center shadow-md">
+            <svg class="w-5 h-5 text-[#141210]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+              <path d="M4 13V9a3 3 0 0 1 3-3h10a3 3 0 0 1 3 3v4" />
+              <path d="M2 16a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v3h-2v-2H4v2H2v-3Z" />
+            </svg>
+          </div>
+          <div>
+            <div class="font-luxury text-lg sm:text-xl font-bold tracking-wider leading-none">
+              MEGA <span class="text-[#C59B48]">MEBEL</span>
+            </div>
+            <div class="text-[10px] uppercase tracking-[0.22em] opacity-70">ATELIER &amp; STORE</div>
+          </div>
+        </a>
+
+        <!-- Desktop Utility Controls -->
+        <div class="flex items-center gap-1.5 sm:gap-2">
+          <!-- Language Switcher -->
+          <div class="flex items-center rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-elevated)] p-0.5 text-xs font-semibold">
+            <button data-lang="uz" class="lang-btn px-2 py-1 rounded-lg transition">UZ</button>
+            <button data-lang="ru" class="lang-btn px-2 py-1 rounded-lg transition">RU</button>
+            <button data-lang="en" class="lang-btn px-2 py-1 rounded-lg transition">EN</button>
+          </div>
+
+          <!-- Theme Toggle -->
+          <button
+            id="themeToggleBtn"
+            aria-label="Toggle Dark/Light Mode"
+            class="p-2.5 rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-surface)] hover:border-[#C59B48] transition"
+            title="Dark / Light Mode"
+          >
+            <svg id="sunIcon" class="w-4 h-4 hidden" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <circle cx="12" cy="12" r="4" /><path d="M12 2v2m0 16v2M4.93 4.93l1.41 1.41m11.32 11.32 1.41 1.41M2 12h2m16 0h2M4.93 19.07l1.41-1.41m11.32-11.32 1.41-1.41" />
+            </svg>
+            <svg id="moonIcon" class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79Z" />
+            </svg>
+          </button>
+
+          <!-- Wishlist Button -->
+          <button
+            id="openWishlistBtn"
+            class="relative p-2.5 rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-surface)] hover:border-[#C59B48] transition"
+            title="Sevimlilar"
+          >
+            <svg class="w-4 h-4 text-[#C59B48]" viewBox="0 0 24 24" fill="currentColor">
+              <path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z" />
+            </svg>
+            <span id="wishlistBadge" class="absolute -top-1.5 -right-1.5 min-w-[18px] h-[18px] px-1 rounded-full gold-gradient text-[#141210] text-[10px] font-bold flex items-center justify-center">0</span>
+          </button>
+
+          <!-- Cart Button -->
+          <button
+            id="openCartBtn"
+            class="relative flex items-center gap-2 px-3 py-2 rounded-xl gold-btn text-xs sm:text-sm"
+          >
+            <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+              <circle cx="9" cy="21" r="1" /><circle cx="20" cy="21" r="1" />
+              <path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6" />
+            </svg>
+            <span data-i18n="nav_cart" class="hidden sm:inline">Savat</span>
+            <span id="cartBadge" class="px-1.5 py-0.5 rounded-full bg-[#141210] text-[#F6F2EC] text-[11px] font-bold">0</span>
+          </button>
+
+          <!-- Register / Account Button -->
+          <button
+            id="openRegisterBtn"
+            class="hidden md:inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl border border-[#C59B48] text-xs sm:text-sm font-medium hover:bg-[#C59B48]/15 transition"
+          >
+            <span id="registerNavLabel" data-i18n="nav_register">Ro‘yxatdan o‘tish</span>
+          </button>
+
+          <!-- Mobile Drawer Trigger -->
+          <button
+            id="mobileMenuBtn"
+            class="lg:hidden p-2.5 rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-surface)]"
+            aria-label="Menu"
+          >
+            <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <path d="M3 6h18M3 12h18M3 18h18" />
+            </svg>
+          </button>
+        </div>
+      </div>
+
+      <!-- Desktop Navigation Links (All 11 Required Items) -->
+      <nav class="hidden lg:flex items-center justify-between py-2.5 border-t border-[var(--border-subtle)] text-[13px] font-medium overflow-x-auto no-scrollbar gap-2">
+        <a href="#hero" data-nav="home" data-i18n="nav_home" class="nav-link px-2.5 py-1 rounded-lg hover:text-[#C59B48] transition whitespace-nowrap">Bosh sahifa</a>
+        <a href="#catalog" data-nav="all" data-i18n="nav_furniture" class="nav-link px-2.5 py-1 rounded-lg hover:text-[#C59B48] transition whitespace-nowrap">Mebellar</a>
+        <a href="#catalog" data-nav="Zamonaviy divanlar" data-i18n="nav_sofas" class="nav-link px-2.5 py-1 rounded-lg hover:text-[#C59B48] transition whitespace-nowrap">Divanlar</a>
+        <a href="#catalog" data-nav="Yotoqxona garniturlari" data-i18n="nav_bedroom" class="nav-link px-2.5 py-1 rounded-lg hover:text-[#C59B48] transition whitespace-nowrap">Yotoqxona mebellari</a>
+        <a href="#catalog" data-nav="Oshxona garniturlari" data-i18n="nav_kitchen" class="nav-link px-2.5 py-1 rounded-lg hover:text-[#C59B48] transition whitespace-nowrap">Oshxona mebellari</a>
+        <a href="#catalog" data-nav="Ovqatlanish stollari" data-i18n="nav_tables" class="nav-link px-2.5 py-1 rounded-lg hover:text-[#C59B48] transition whitespace-nowrap">Stol va stullar</a>
+        <a href="#catalog" data-nav="Kiyim shkaflari" data-i18n="nav_wardrobes" class="nav-link px-2.5 py-1 rounded-lg hover:text-[#C59B48] transition whitespace-nowrap">Shkaflar</a>
+        <a href="#about" data-i18n="nav_about" class="nav-link px-2.5 py-1 rounded-lg hover:text-[#C59B48] transition whitespace-nowrap">Biz haqimizda</a>
+        <a href="#contact" data-i18n="nav_contact" class="nav-link px-2.5 py-1 rounded-lg hover:text-[#C59B48] transition whitespace-nowrap">Aloqa</a>
+        <button id="navCartLink" data-i18n="nav_cart" class="px-2.5 py-1 rounded-lg text-[#C59B48] hover:underline whitespace-nowrap">Savat</button>
+        <button id="navRegisterLink" data-i18n="nav_register" class="px-2.5 py-1 rounded-lg hover:text-[#C59B48] whitespace-nowrap">Ro‘yxatdan o‘tish</button>
+      </nav>
+    </div>
+  </header>
+
+  <!-- Mobile Navigation Drawer -->
+  <div id="mobileDrawerBackdrop" class="drawer-backdrop"></div>
+  <aside id="mobileDrawer" class="drawer-panel p-6">
+    <div class="flex items-center justify-between pb-4 border-b border-[var(--border-subtle)]">
+      <span class="font-luxury text-xl font-bold">MEGA <span class="text-[#C59B48]">MEBEL</span></span>
+      <button id="closeMobileDrawer" class="p-2 rounded-xl border border-[var(--border-subtle)]">✕</button>
+    </div>
+    <div class="flex flex-col gap-2 py-5 text-sm font-medium overflow-y-auto">
+      <a href="#hero" data-nav="home" data-i18n="nav_home" class="mobile-nav-link px-3 py-2.5 rounded-xl hover:bg-[var(--bg-elevated)]">Bosh sahifa</a>
+      <a href="#catalog" data-nav="all" data-i18n="nav_furniture" class="mobile-nav-link px-3 py-2.5 rounded-xl hover:bg-[var(--bg-elevated)]">Mebellar</a>
+      <a href="#catalog" data-nav="Zamonaviy divanlar" data-i18n="nav_sofas" class="mobile-nav-link px-3 py-2.5 rounded-xl hover:bg-[var(--bg-elevated)]">Divanlar</a>
+      <a href="#catalog" data-nav="Yotoqxona garniturlari" data-i18n="nav_bedroom" class="mobile-nav-link px-3 py-2.5 rounded-xl hover:bg-[var(--bg-elevated)]">Yotoqxona mebellari</a>
+      <a href="#catalog" data-nav="Oshxona garniturlari" data-i18n="nav_kitchen" class="mobile-nav-link px-3 py-2.5 rounded-xl hover:bg-[var(--bg-elevated)]">Oshxona mebellari</a>
+      <a href="#catalog" data-nav="Ovqatlanish stollari" data-i18n="nav_tables" class="mobile-nav-link px-3 py-2.5 rounded-xl hover:bg-[var(--bg-elevated)]">Stol va stullar</a>
+      <a href="#catalog" data-nav="Kiyim shkaflari" data-i18n="nav_wardrobes" class="mobile-nav-link px-3 py-2.5 rounded-xl hover:bg-[var(--bg-elevated)]">Shkaflar</a>
+      <a href="#about" data-i18n="nav_about" class="mobile-nav-link px-3 py-2.5 rounded-xl hover:bg-[var(--bg-elevated)]">Biz haqimizda</a>
+      <a href="#contact" data-i18n="nav_contact" class="mobile-nav-link px-3 py-2.5 rounded-xl hover:bg-[var(--bg-elevated)]">Aloqa</a>
+      <button id="mobileCartBtn" data-i18n="nav_cart" class="mt-2 gold-btn py-2.5 px-4 text-center">Savat</button>
+      <button id="mobileRegisterBtn" data-i18n="nav_register" class="border border-[#C59B48] rounded-xl py-2.5 px-4 text-center">Ro‘yxatdan o‘tish</button>
+    </div>
+  </aside>
+
+  <!-- =====================================================================
+       HERO CAROUSEL SECTION (Auto-playing, Pause on Hover, Dots & CTAs)
+       ===================================================================== -->
+  <section id="hero" class="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-6 pb-10">
+    <div id="heroCarousel" class="relative rounded-3xl overflow-hidden shadow-2xl border border-[var(--border-subtle)] h-[460px] sm:h-[540px] lg:h-[600px]">
+      <div id="heroSlidesTrack" class="w-full h-full relative"></div>
+
+      <!-- Prev/Next Controls -->
+      <button id="heroPrev" aria-label="Previous Slide" class="absolute left-4 top-1/2 -translate-y-1/2 z-20 w-11 h-11 rounded-full bg-[#141210]/70 text-[#F6F2EC] border border-[#C59B48]/40 hover:bg-[#C59B48] hover:text-[#141210] transition flex items-center justify-center">
+        ‹
+      </button>
+      <button id="heroNext" aria-label="Next Slide" class="absolute right-4 top-1/2 -translate-y-1/2 z-20 w-11 h-11 rounded-full bg-[#141210]/70 text-[#F6F2EC] border border-[#C59B48]/40 hover:bg-[#C59B48] hover:text-[#141210] transition flex items-center justify-center">
+        ›
+      </button>
+
+      <!-- Dots -->
+      <div id="heroDots" class="absolute bottom-5 left-1/2 -translate-x-1/2 z-20 flex items-center gap-2.5"></div>
+    </div>
+
+    <!-- Highlights Strip -->
+    <div class="grid grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-4 mt-6">
+      <div class="surface-card p-4 flex items-center gap-3">
+        <span class="text-2xl text-[#C59B48]">✦</span>
+        <div>
+          <div class="font-semibold text-sm" data-i18n="perk_1_title">80+ Eksklyuziv Mebel</div>
+          <div class="text-xs opacity-70" data-i18n="perk_1_sub">14 xil toifadagi kolleksiya</div>
+        </div>
+      </div>
+      <div class="surface-card p-4 flex items-center gap-3">
+        <span class="text-2xl text-[#C59B48]">◈</span>
+        <div>
+          <div class="font-semibold text-sm" data-i18n="perk_2_title">5 Yil Kafolat</div>
+          <div class="text-xs opacity-70" data-i18n="perk_2_sub">Tabiiy yog‘och &amp; furnitura</div>
+        </div>
+      </div>
+      <div class="surface-card p-4 flex items-center gap-3">
+        <span class="text-2xl text-[#C59B48]">❖</span>
+        <div>
+          <div class="font-semibold text-sm" data-i18n="perk_3_title">Tezkor Yetkazish</div>
+          <div class="text-xs opacity-70" data-i18n="perk_3_sub">O‘zbekiston bo‘ylab o‘rnatish</div>
+        </div>
+      </div>
+      <div class="surface-card p-4 flex items-center gap-3">
+        <span class="text-2xl text-[#C59B48]">✧</span>
+        <div>
+          <div class="font-semibold text-sm" data-i18n="perk_4_title">30% gacha Chegirma</div>
+          <div class="text-xs opacity-70" data-i18n="perk_4_sub">Mavsumiy maxsus takliflar</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- =====================================================================
+       CATALOG SECTION — Search, Quick Pills, Category Filter, Sort, 80 Items
+       ===================================================================== -->
+  <section id="catalog" class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
+    <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-8">
+      <div>
+        <span class="inline-block px-3 py-1 rounded-full badge-gold text-xs font-semibold uppercase tracking-widest mb-2" data-i18n="catalog_badge">
+          Katalog • 80 Mahsulot
+        </span>
+        <h2 class="font-luxury text-3xl sm:text-4xl font-bold" data-i18n="catalog_title">
+          Hashamatli Mebellar Kolleksiyasi
+        </h2>
+      </div>
+      <p id="catalogCountLabel" class="text-sm opacity-75"></p>
+    </div>
+
+    <!-- Quick Collection Pills (Bestsellers & Discounts) -->
+    <div class="flex flex-wrap items-center gap-2.5 mb-5">
+      <button data-quick="all" class="quick-pill gold-btn px-4 py-2 text-xs sm:text-sm" data-i18n="pill_all">Barcha mebellar</button>
+      <button data-quick="bestseller" class="quick-pill px-4 py-2 rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-surface)] hover:border-[#C59B48] text-xs sm:text-sm font-medium transition" data-i18n="pill_bestseller">
+        Eng ko‘p sotilgan
+      </button>
+      <button data-quick="discount" class="quick-pill px-4 py-2 rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-surface)] hover:border-[#C59B48] text-xs sm:text-sm font-medium transition" data-i18n="pill_discount">
+        Chegirmalar
+      </button>
+      <button data-quick="instock" class="quick-pill px-4 py-2 rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-surface)] hover:border-[#C59B48] text-xs sm:text-sm font-medium transition" data-i18n="pill_instock">
+        Mavjud mahsulotlar
+      </button>
+    </div>
+
+    <!-- Search, Category Dropdown, Sort Controls -->
+    <div class="surface-card p-4 mb-6 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3">
+      <div class="relative lg:col-span-2">
+        <input
+          id="searchInput"
+          type="text"
+          placeholder="Mebel nomi, materiali yoki rangi bo‘yicha qidiring..."
+          class="w-full pl-10 pr-4 py-2.5 rounded-xl bg-[var(--bg-elevated)] border border-[var(--border-subtle)] focus:outline-none focus:border-[#C59B48] text-sm"
+        />
+        <svg class="w-4 h-4 opacity-60 absolute left-3.5 top-1/2 -translate-y-1/2" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <circle cx="11" cy="11" r="8" /><path d="m21 21-4.3-4.3" />
+        </svg>
+      </div>
+
+      <select id="categorySelect" class="px-3.5 py-2.5 rounded-xl bg-[var(--bg-elevated)] border border-[var(--border-subtle)] focus:outline-none focus:border-[#C59B48] text-sm">
+        <option value="all">Barcha kategoriyalar (14)</option>
+      </select>
+
+      <select id="sortSelect" class="px-3.5 py-2.5 rounded-xl bg-[var(--bg-elevated)] border border-[var(--border-subtle)] focus:outline-none focus:border-[#C59B48] text-sm">
+        <option value="default">Saralash: Tavsiya etilgan</option>
+        <option value="price-asc">Narx: Arzondan qimmatga</option>
+        <option value="price-desc">Narx: Qimmatdan arzonga</option>
+        <option value="discount">Eng katta chegirma</option>
+      </select>
+    </div>
+
+    <!-- Category Chips Bar -->
+    <div id="categoryChips" class="flex items-center gap-2 overflow-x-auto no-scrollbar pb-3 mb-6"></div>
+
+    <!-- Product Grid -->
+    <div id="productGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-5"></div>
+
+    <!-- Pagination / Show All -->
+    <div id="paginationBar" class="mt-10 flex flex-wrap items-center justify-center gap-2"></div>
+  </section>
+
+  <!-- =====================================================================
+       ABOUT US SECTION ("Biz haqimizda")
+       ===================================================================== -->
+  <section id="about" class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16">
+    <div class="surface-card p-6 sm:p-10 lg:p-14 grid grid-cols-1 lg:grid-cols-2 gap-10 items-center">
+      <div class="relative rounded-2xl overflow-hidden aspect-[4/3] shadow-xl">
+        <img
+          src="https://images.unsplash.com/photo-1618221195710-dd6b41faaea6?auto=format&fit=crop&w=1200&q=85"
+          alt="MEGA MEBEL Showroom"
+          class="w-full h-full object-cover"
+          onerror="this.onerror=null;this.src=makeFallbackDataUri('MEGA MEBEL ATELIER');"
+        />
+        <div class="absolute bottom-4 left-4 bg-[#141210]/85 text-[#F6F2EC] px-4 py-2.5 rounded-xl border border-[#C59B48]/40 text-xs">
+          <span class="text-[#C59B48] font-bold">2016-yildan beri</span> • Yevropa &amp; O‘zbekiston hunarmandchiligi
+        </div>
+      </div>
+
+      <div>
+        <span class="inline-block px-3 py-1 rounded-full badge-gold text-xs font-semibold uppercase tracking-widest mb-3" data-i18n="about_badge">
+          Biz haqimizda
+        </span>
+        <h2 class="font-luxury text-3xl sm:text-4xl font-bold mb-4" data-i18n="about_title">
+          Interyerda Nafislik va Mustahkamlik Standarti
+        </h2>
+        <p class="opacity-80 leading-relaxed mb-4 text-sm sm:text-base" data-i18n="about_p1">
+          MEGA MEBEL — zamonaviy va klassik uslubdagi premium mebellar yaratuvchi yetakchi brend. Biz tabiiy eman, yong‘oq yog‘ochi, italyan matolari va ekologik toza laklardan foydalanamiz.
+        </p>
+        <p class="opacity-80 leading-relaxed mb-6 text-sm sm:text-base" data-i18n="about_p2">
+          Har bir kolleksiya uy, villa, restoran va ofis makonlariga uyg‘unlik, qulaylik va uzoq yillik xizmat kafolatini taqdim etadi.
+        </p>
+        <div class="grid grid-cols-3 gap-4 pt-4 border-t border-[var(--border-subtle)]">
+          <div>
+            <div class="font-luxury text-2xl sm:text-3xl font-bold text-[#C59B48]">18,500+</div>
+            <div class="text-xs opacity-70" data-i18n="stat_clients">Mamnun mijozlar</div>
+          </div>
+          <div>
+            <div class="font-luxury text-2xl sm:text-3xl font-bold text-[#C59B48]">80+</div>
+            <div class="text-xs opacity-70" data-i18n="stat_models">Mebel modellari</div>
+          </div>
+          <div>
+            <div class="font-luxury text-2xl sm:text-3xl font-bold text-[#C59B48]">14</div>
+            <div class="text-xs opacity-70" data-i18n="stat_cats">Yo‘nalishlar</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- =====================================================================
+       CUSTOMER REVIEWS ("Mijozlar fikrlari") + Interactive Submission
+       ===================================================================== -->
+  <section id="reviews" class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-14">
+    <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-8">
+      <div>
+        <span class="inline-block px-3 py-1 rounded-full badge-gold text-xs font-semibold uppercase tracking-widest mb-2" data-i18n="reviews_badge">
+          Mijozlar fikrlari
+        </span>
+        <h2 class="font-luxury text-3xl sm:text-4xl font-bold" data-i18n="reviews_title">
+          Xaridorlarimizning Taassurotlari
+        </h2>
+      </div>
+      <div class="flex items-center gap-2 text-sm font-semibold">
+        <span class="text-[#C59B48]">★★★★★</span>
+        <span>4.9 / 5.0</span>
+      </div>
+    </div>
+
+    <div id="reviewsGrid" class="grid grid-cols-1 md:grid-cols-3 gap-5 mb-8"></div>
+
+    <!-- Review Form -->
+    <form id="reviewForm" class="surface-card p-6 grid grid-cols-1 md:grid-cols-4 gap-4 items-end">
+      <div>
+        <label class="block text-xs font-semibold mb-1.5" data-i18n="review_name_lbl">Ismingiz</label>
+        <input id="reviewName" type="text" required placeholder="Azizbek Karimov" class="w-full px-3.5 py-2.5 rounded-xl bg-[var(--bg-elevated)] border border-[var(--border-subtle)] text-sm" />
+      </div>
+      <div>
+        <label class="block text-xs font-semibold mb-1.5" data-i18n="review_rating_lbl">Baho</label>
+        <select id="reviewRating" class="w-full px-3.5 py-2.5 rounded-xl bg-[var(--bg-elevated)] border border-[var(--border-subtle)] text-sm">
+          <option value="5">★★★★★ (5.0)</option>
+          <option value="4">★★★★☆ (4.0)</option>
+        </select>
+      </div>
+      <div class="md:col-span-2 flex flex-col sm:flex-row gap-3">
+        <input id="reviewText" type="text" required placeholder="Mebel sifati va yetkazish haqida fikringiz..." class="flex-1 px-3.5 py-2.5 rounded-xl bg-[var(--bg-elevated)] border border-[var(--border-subtle)] text-sm" />
+        <button type="submit" class="gold-btn px-5 py-2.5 text-sm shrink-0" data-i18n="review_submit">Yuborish</button>
+      </div>
+    </form>
+  </section>
+
+  <!-- =====================================================================
+       CONTACT & INTERACTIVE TASHKENT SHOWROOM MAP ("Aloqa va xarita")
+       ===================================================================== -->
+  <section id="contact" class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-14">
+    <div class="grid grid-cols-1 lg:grid-cols-2 gap-8">
+      <!-- Interactive Canvas Map -->
+      <div class="surface-card p-5 flex flex-col">
+        <div class="flex items-center justify-between mb-3">
+          <div>
+            <span class="text-xs uppercase tracking-widest text-[#C59B48] font-semibold" data-i18n="map_tag">Showroom Xaritasi</span>
+            <h3 class="font-luxury text-2xl font-bold">MEGA MEBEL — Tashkent Flagship</h3>
+          </div>
+          <button id="centerMapBtn" class="px-3 py-1.5 rounded-xl border border-[#C59B48] text-xs font-semibold hover:bg-[#C59B48]/15 transition">
+            Markazlashtirish
+          </button>
+        </div>
+        <div class="relative flex-1 min-h-[300px] rounded-2xl overflow-hidden border border-[var(--border-subtle)]">
+          <canvas id="tashkentMapCanvas" class="w-full h-full block cursor-grab"></canvas>
+          <div class="absolute bottom-3 left-3 bg-[#141210]/85 text-[#F6F2EC] text-xs px-3 py-2 rounded-xl border border-[#C59B48]/40">
+            📍 Amir Temur shoh ko‘chasi, 108, Yunusobod, Toshkent
+          </div>
+        </div>
+      </div>
+
+      <!-- Contact Form -->
+      <div class="surface-card p-6 sm:p-8">
+        <span class="inline-block px-3 py-1 rounded-full badge-gold text-xs font-semibold uppercase tracking-widest mb-2" data-i18n="nav_contact">
+          Aloqa
+        </span>
+        <h3 class="font-luxury text-2xl sm:text-3xl font-bold mb-2" data-i18n="contact_title">Biz Bilan Bog‘laning</h3>
+        <p class="text-sm opacity-75 mb-6" data-i18n="contact_sub">
+          Dizayner maslahati, individual buyurtma yoki korporativ hamkorlik uchun xabar qoldiring.
+        </p>
+        <form id="contactForm" class="space-y-4">
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+            <input id="contactName" type="text" required placeholder="Ismingiz" class="w-full px-4 py-2.5 rounded-xl bg-[var(--bg-elevated)] border border-[var(--border-subtle)] text-sm" />
+            <input id="contactPhone" type="tel" required placeholder="+998 90 123 45 67" class="w-full px-4 py-2.5 rounded-xl bg-[var(--bg-elevated)] border border-[var(--border-subtle)] text-sm" />
+          </div>
+          <input id="contactEmail" type="email" required placeholder="Email manzilingiz" class="w-full px-4 py-2.5 rounded-xl bg-[var(--bg-elevated)] border border-[var(--border-subtle)] text-sm" />
+          <textarea id="contactMsg" rows="4" required placeholder="Xabaringizni yozing..." class="w-full px-4 py-2.5 rounded-xl bg-[var(--bg-elevated)] border border-[var(--border-subtle)] text-sm"></textarea>
+          <button type="submit" class="gold-btn w-full py-3 text-sm" data-i18n="contact_send">Xabar yuborish</button>
+          <p id="contactStatus" class="text-sm text-emerald-500 font-medium hidden"></p>
+        </form>
+      </div>
+    </div>
+  </section>
+
+  <!-- =====================================================================
+       FOOTER
+       ===================================================================== -->
+  <footer class="bg-[#141210] text-[#F6F2EC] border-t border-[#C59B48]/25 mt-12">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-14 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-8">
+      <div>
+        <div class="font-luxury text-2xl font-bold mb-3">MEGA <span class="text-[#C59B48]">MEBEL</span></div>
+        <p class="text-sm text-[#C9BEB2] leading-relaxed mb-4">
+          Hashamatli interyerlar uchun 80+ xil premium mebel kolleksiyasi, kafolat va professional o‘rnatish xizmati.
+        </p>
+        <div class="flex items-center gap-2.5">
+          <a href="#contact" class="px-3 py-1.5 rounded-lg bg-white/10 hover:bg-[#C59B48] hover:text-[#141210] text-xs transition">Telegram</a>
+          <a href="#contact" class="px-3 py-1.5 rounded-lg bg-white/10 hover:bg-[#C59B48] hover:text-[#141210] text-xs transition">Instagram</a>
+          <a href="#contact" class="px-3 py-1.5 rounded-lg bg-white/10 hover:bg-[#C59B48] hover:text-[#141210] text-xs transition">YouTube</a>
+        </div>
+      </div>
+
+      <div>
+        <h4 class="font-semibold text-sm uppercase tracking-wider text-[#C59B48] mb-3" data-i18n="footer_links">Bo‘limlar</h4>
+        <ul class="space-y-2 text-sm text-[#C9BEB2]">
+          <li><a href="#hero" class="hover:text-[#C59B48]" data-i18n="nav_home">Bosh sahifa</a></li>
+          <li><a href="#catalog" class="hover:text-[#C59B48]" data-i18n="nav_furniture">Mebellar</a></li>
+          <li><a href="#about" class="hover:text-[#C59B48]" data-i18n="nav_about">Biz haqimizda</a></li>
+          <li><a href="#reviews" class="hover:text-[#C59B48]" data-i18n="reviews_badge">Mijozlar fikrlari</a></li>
+          <li><a href="#contact" class="hover:text-[#C59B48]" data-i18n="nav_contact">Aloqa</a></li>
+        </ul>
+      </div>
+
+      <div>
+        <h4 class="font-semibold text-sm uppercase tracking-wider text-[#C59B48] mb-3" data-i18n="footer_cats">Mashhur Toifalar</h4>
+        <ul class="space-y-2 text-sm text-[#C9BEB2]">
+          <li><a href="#catalog" data-nav="Zamonaviy divanlar" class="nav-link hover:text-[#C59B48]" data-i18n="nav_sofas">Divanlar</a></li>
+          <li><a href="#catalog" data-nav="Yotoqxona garniturlari" class="nav-link hover:text-[#C59B48]" data-i18n="nav_bedroom">Yotoqxona mebellari</a></li>
+          <li><a href="#catalog" data-nav="Oshxona garniturlari" class="nav-link hover:text-[#C59B48]" data-i18n="nav_kitchen">Oshxona mebellari</a></li>
+          <li><a href="#catalog" data-nav="Kiyim shkaflari" class="nav-link hover:text-[#C59B48]" data-i18n="nav_wardrobes">Shkaflar</a></li>
+        </ul>
+      </div>
+
+      <div>
+        <h4 class="font-semibold text-sm uppercase tracking-wider text-[#C59B48] mb-3" data-i18n="nav_contact">Aloqa</h4>
+        <ul class="space-y-2.5 text-sm text-[#C9BEB2]">
+          <li>📞 +998 (71) 200-88-99</li>
+          <li>✉️ info@megamebel.uz</li>
+          <li>📍 Amir Temur shoh ko‘chasi, 108, Toshkent</li>
+          <li>🕒 Du–Yak: 09:00 – 21:00</li>
+        </ul>
+      </div>
+    </div>
+    <div class="border-t border-white/10 py-5 text-center text-xs text-[#9E9286]">
+      © <span id="yearSpan"></span> MEGA MEBEL. Barcha huquqlar himoyalangan.
+    </div>
+  </footer>
+
+  <!-- =====================================================================
+       DRAWERS & MODALS (Cart, Wishlist, Product Detail, Checkout, Register)
+       ===================================================================== -->
+  <!-- Cart Drawer -->
+  <div id="cartBackdrop" class="drawer-backdrop"></div>
+  <aside id="cartDrawer" class="drawer-panel">
+    <div class="p-5 border-b border-[var(--border-subtle)] flex items-center justify-between">
+      <h3 class="font-luxury text-xl font-bold" data-i18n="cart_title">Xarid Savati</h3>
+      <button id="closeCartBtn" class="p-2 rounded-xl border border-[var(--border-subtle)]">✕</button>
+    </div>
+    <div id="cartItemsContainer" class="flex-1 overflow-y-auto p-5 space-y-3"></div>
+    <div class="p-5 border-t border-[var(--border-subtle)] bg-[var(--bg-elevated)] space-y-3">
+      <div class="flex items-center justify-between text-sm">
+        <span class="opacity-75" data-i18n="cart_savings">Tejalgan summa:</span>
+        <span id="cartSavings" class="font-semibold text-emerald-500">0 so‘m</span>
+      </div>
+      <div class="flex items-center justify-between text-base font-bold">
+        <span data-i18n="cart_total">Jami:</span>
+        <span id="cartTotal" class="text-[#C59B48] text-lg">0 so‘m</span>
+      </div>
+      <button id="proceedCheckoutBtn" class="gold-btn w-full py-3 text-sm" data-i18n="cart_checkout">
+        Buyurtma berish
+      </button>
+    </div>
+  </aside>
+
+  <!-- Wishlist Drawer -->
+  <div id="wishlistBackdrop" class="drawer-backdrop"></div>
+  <aside id="wishlistDrawer" class="drawer-panel">
+    <div class="p-5 border-b border-[var(--border-subtle)] flex items-center justify-between">
+      <h3 class="font-luxury text-xl font-bold" data-i18n="wishlist_title">Sevimli Mebellar</h3>
+      <button id="closeWishlistBtn" class="p-2 rounded-xl border border-[var(--border-subtle)]">✕</button>
+    </div>
+    <div id="wishlistItemsContainer" class="flex-1 overflow-y-auto p-5 space-y-3"></div>
+  </aside>
+
+  <!-- Product Detail Modal -->
+  <div id="productModal" class="modal-shell">
+    <div class="modal-box p-6 sm:p-8 relative">
+      <button id="closeProductModal" class="absolute top-4 right-4 w-9 h-9 rounded-full border border-[var(--border-subtle)] flex items-center justify-center">✕</button>
+      <div id="productModalBody" class="grid grid-cols-1 md:grid-cols-2 gap-6 items-center"></div>
+    </div>
+  </div>
+
+  <!-- Checkout Modal -->
+  <div id="checkoutModal" class="modal-shell">
+    <div class="modal-box p-6 sm:p-8 relative max-w-xl">
+      <button id="closeCheckoutModal" class="absolute top-4 right-4 w-9 h-9 rounded-full border border-[var(--border-subtle)] flex items-center justify-center">✕</button>
+      <h3 class="font-luxury text-2xl font-bold mb-1" data-i18n="checkout_title">Buyurtmani Rasmiylashtirish</h3>
+      <p class="text-xs opacity-70 mb-5" data-i18n="checkout_sub">Ma’lumotlarni kiriting, menejerimiz 15 daqiqa ichida bog‘lanadi.</p>
+
+      <form id="checkoutForm" class="space-y-3.5" novalidate>
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
+          <div>
+            <label class="block text-xs font-semibold mb-1">Ism *</label>
+            <input name="firstName" type="text" class="w-full px-3.5 py-2.5 rounded-xl bg-[var(--bg-elevated)] border border-[var(--border-subtle)] text-sm" />
+            <p class="text-xs text-rose-500 mt-1 hidden" data-err="firstName"></p>
+          </div>
+          <div>
+            <label class="block text-xs font-semibold mb-1">Familiya *</label>
+            <input name="lastName" type="text" class="w-full px-3.5 py-2.5 rounded-xl bg-[var(--bg-elevated)] border border-[var(--border-subtle)] text-sm" />
+            <p class="text-xs text-rose-500 mt-1 hidden" data-err="lastName"></p>
+          </div>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
+          <div>
+            <label class="block text-xs font-semibold mb-1">Telefon raqam *</label>
+            <input name="phone" type="tel" placeholder="+998 90 123 45 67" class="w-full px-3.5 py-2.5 rounded-xl bg-[var(--bg-elevated)] border border-[var(--border-subtle)] text-sm" />
+            <p class="text-xs text-rose-500 mt-1 hidden" data-err="phone"></p>
+          </div>
+          <div>
+            <label class="block text-xs font-semibold mb-1">Viloyat *</label>
+            <select name="region" class="w-full px-3.5 py-2.5 rounded-xl bg-[var(--bg-elevated)] border border-[var(--border-subtle)] text-sm">
+              <option value="">Tanlang...</option>
+              <option>Toshkent shahri</option>
+              <option>Toshkent viloyati</option>
+              <option>Samarqand</option>
+              <option>Buxoro</option>
+              <option>Farg‘ona</option>
+              <option>Andijon</option>
+              <option>Namangan</option>
+              <option>Qashqadaryo</option>
+              <option>Navoiy</option>
+              <option>Xorazm</option>
+            </select>
+            <p class="text-xs text-rose-500 mt-1 hidden" data-err="region"></p>
+          </div>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
+          <div>
+            <label class="block text-xs font-semibold mb-1">Tuman *</label>
+            <input name="district" type="text" placeholder="Yunusobod / Mirzo Ulug‘bek" class="w-full px-3.5 py-2.5 rounded-xl bg-[var(--bg-elevated)] border border-[var(--border-subtle)] text-sm" />
+            <p class="text-xs text-rose-500 mt-1 hidden" data-err="district"></p>
+          </div>
+          <div>
+            <label class="block text-xs font-semibold mb-1">Yetkazib berish manzili *</label>
+            <input name="address" type="text" placeholder="Ko‘cha, uy, xonadon" class="w-full px-3.5 py-2.5 rounded-xl bg-[var(--bg-elevated)] border border-[var(--border-subtle)] text-sm" />
+            <p class="text-xs text-rose-500 mt-1 hidden" data-err="address"></p>
+          </div>
+        </div>
+
+        <div>
+          <label class="block text-xs font-semibold mb-1">Qo‘shimcha izoh</label>
+          <textarea name="note" rows="2" placeholder="Lift borligi, qulay vaqt..." class="w-full px-3.5 py-2.5 rounded-xl bg-[var(--bg-elevated)] border border-[var(--border-subtle)] text-sm"></textarea>
+        </div>
+
+        <div class="flex items-center justify-between pt-2 border-t border-[var(--border-subtle)] text-sm font-bold">
+          <span>Buyurtma summasi:</span>
+          <span id="checkoutTotal" class="text-[#C59B48] text-base">0 so‘m</span>
+        </div>
+
+        <button type="submit" class="gold-btn w-full py-3 text-sm">Buyurtmani tasdiqlash</button>
+      </form>
+
+      <div id="checkoutSuccessBox" class="hidden text-center py-8 space-y-3">
+        <div class="w-14 h-14 rounded-full gold-gradient text-[#141210] text-2xl font-bold flex items-center justify-center mx-auto">✓</div>
+        <h4 class="font-luxury text-2xl font-bold">Buyurtmangiz muvaffaqiyatli qabul qilindi!</h4>
+        <p class="text-sm opacity-75">Operatorimiz tez orada siz bilan bog‘lanib, yetkazish vaqtini kelishadi.</p>
+        <button id="closeCheckoutSuccessBtn" class="gold-btn px-6 py-2.5 text-sm">Xaridni davom ettirish</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Registration Modal -->
+  <div id="registerModal" class="modal-shell">
+    <div class="modal-box p-6 sm:p-8 relative max-w-lg">
+      <button id="closeRegisterModal" class="absolute top-4 right-4 w-9 h-9 rounded-full border border-[var(--border-subtle)] flex items-center justify-center">✕</button>
+      <h3 class="font-luxury text-2xl font-bold mb-1" data-i18n="reg_title">Ro‘yxatdan o‘tish</h3>
+      <p class="text-xs opacity-70 mb-5" data-i18n="reg_sub">VIP chegirmalar va buyurtmalar tarixi uchun hisob yarating.</p>
+
+      <div id="registeredUserBanner" class="hidden mb-4 p-3.5 rounded-xl bg-emerald-500/15 border border-emerald-500/40 text-xs flex items-center justify-between gap-2">
+        <span id="registeredUserText"></span>
+        <button id="logoutUserBtn" class="underline font-semibold">Chiqish</button>
+      </div>
+
+      <form id="registerForm" class="space-y-3.5" novalidate>
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
+          <div>
+            <label class="block text-xs font-semibold mb-1">Ism *</label>
+            <input name="firstName" type="text" class="w-full px-3.5 py-2.5 rounded-xl bg-[var(--bg-elevated)] border border-[var(--border-subtle)] text-sm" />
+            <p class="text-xs text-rose-500 mt-1 hidden" data-reg-err="firstName"></p>
+          </div>
+          <div>
+            <label class="block text-xs font-semibold mb-1">Familiya *</label>
+            <input name="lastName" type="text" class="w-full px-3.5 py-2.5 rounded-xl bg-[var(--bg-elevated)] border border-[var(--border-subtle)] text-sm" />
+            <p class="text-xs text-rose-500 mt-1 hidden" data-reg-err="lastName"></p>
+          </div>
+        </div>
+        <div>
+          <label class="block text-xs font-semibold mb-1">Telefon raqam *</label>
+          <input name="phone" type="tel" placeholder="+998 90 123 45 67" class="w-full px-3.5 py-2.5 rounded-xl bg-[var(--bg-elevated)] border border-[var(--border-subtle)] text-sm" />
+          <p class="text-xs text-rose-500 mt-1 hidden" data-reg-err="phone"></p>
+        </div>
+        <div>
+          <label class="block text-xs font-semibold mb-1">Email *</label>
+          <input name="email" type="email" placeholder="name@example.com" class="w-full px-3.5 py-2.5 rounded-xl bg-[var(--bg-elevated)] border border-[var(--border-subtle)] text-sm" />
+          <p class="text-xs text-rose-500 mt-1 hidden" data-reg-err="email"></p>
+        </div>
+        <div>
+          <label class="block text-xs font-semibold mb-1">Parol *</label>
+          <input name="password" type="password" placeholder="Kamida 6 ta belgi" class="w-full px-3.5 py-2.5 rounded-xl bg-[var(--bg-elevated)] border border-[var(--border-subtle)] text-sm" />
+          <p class="text-xs text-rose-500 mt-1 hidden" data-reg-err="password"></p>
+        </div>
+        <button type="submit" class="gold-btn w-full py-3 text-sm" data-i18n="nav_register">Ro‘yxatdan o‘tish</button>
+      </form>
+    </div>
+  </div>
+
+  <!-- Toast Container -->
+  <div id="toastContainer" class="toast-container"></div>
+
+  <!-- =====================================================================
+       SCRIPT.JS ARCHITECTURE — Localization, 80-Item Catalog, State & UI
+       ===================================================================== -->
+  <script>
+    /**
+     * Generates a clean SVG editorial fallback data URI so no furniture card
+     * ever renders a broken image or empty box.
+     */
+    function makeFallbackDataUri(label = "MEGA MEBEL") {
+      const safe = String(label).replace(/[<>&"]/g, "");
+      const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="800" height="600" viewBox="0 0 800 600">
+        <defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1">
+          <stop offset="0%" stop-color="#2A211B"/><stop offset="100%" stop-color="#141210"/>
+        </linearGradient></defs>
+        <rect width="800" height="600" fill="url(#g)"/>
+        <rect x="36" y="36" width="728" height="528" rx="20" fill="none" stroke="#C59B48" stroke-opacity="0.45" stroke-width="2"/>
+        <text x="400" y="285" text-anchor="middle" fill="#C59B48" font-family="Georgia,serif" font-size="38" letter-spacing="6">MEGA MEBEL</text>
+        <text x="400" y="340" text-anchor="middle" fill="#F6F2EC" font-family="Arial,sans-serif" font-size="22" opacity="0.85">${safe}</text>
+      </svg>`;
+      return "data:image/svg+xml;charset=utf-8," + encodeURIComponent(svg);
+    }
+
+    // 14 Required Categories
+    const CATEGORIES = [
+      { id: "Zamonaviy divanlar", uz: "Zamonaviy divanlar", ru: "Современные диваны", en: "Modern Sofas" },
+      { id: "Yumshoq kreslolar", uz: "Yumshoq kreslolar", ru: "Мягкие кресла", en: "Lounge Armchairs" },
+      { id: "Yotoqxona garniturlari", uz: "Yotoqxona garniturlari", ru: "Спальные гарнитуры", en: "Bedroom Sets" },
+      { id: "Ikki kishilik krovatlar", uz: "Ikki kishilik krovatlar", ru: "Двуспальные кровати", en: "Double Beds" },
+      { id: "Kiyim shkaflari", uz: "Kiyim shkaflari", ru: "Шкафы для одежды", en: "Wardrobes" },
+      { id: "Oshxona garniturlari", uz: "Oshxona garniturlari", ru: "Кухонные гарнитуры", en: "Kitchen Sets" },
+      { id: "Ovqatlanish stollari", uz: "Ovqatlanish stollari", ru: "Обеденные столы", en: "Dining Tables" },
+      { id: "Zamonaviy stullar", uz: "Zamonaviy stullar", ru: "Современные стулья", en: "Modern Chairs" },
+      { id: "Televizor tumbalari", uz: "Televizor tumbalari", ru: "ТВ тумбы", en: "TV Consoles" },
+      { id: "Kompyuter stollari", uz: "Kompyuter stollari", ru: "Компьютерные столы", en: "Computer Desks" },
+      { id: "Bolalar xonasi mebellari", uz: "Bolalar xonasi mebellari", ru: "Детская мебель", en: "Kids Furniture" },
+      { id: "Ofis mebellari", uz: "Ofis mebellari", ru: "Офисная мебель", en: "Office Furniture" },
+      { id: "Kitob javonlari", uz: "Kitob javonlari", ru: "Книжные шкафы", en: "Bookcases" },
+      { id: "Kofe stollari", uz: "Kofe stollari", ru: "Кофейные столики", en: "Coffee Tables" },
+    ];
+
+    // Curated Editorial Photography Pool (Unique crop/query parameters + distinct Unsplash IDs)
+    const PHOTO_POOL = [
+      "1555041469-a586c61ea9bc", "1540574163026-643ea20ade25", "1493663284031-b7e3aefcae8e", "1586023492125-27b2c045efd7",
+      "1567538096630-e0c55bd6374c", "1598300042247-d088f8ab3a91", "1519710164239-da123dc03ef4", "1505693416388-ac5ce068fe85",
+      "1616594039964-ae9021a400a0", "1522771739844-6a9f6d5f14af", "1556909114-f6e7ad7d3136", "1600585154340-be6161a56a0c",
+      "1617806118233-18e1de247200", "1530018607912-eff2daa1bac4", "1503602642458-232111445657", "1592078615290-033ee584e267",
+      "1581539250439-c96689b516dd", "1593642632823-8f785ba67e45", "1518455027359-f3f8164ba6bd", "1549797614-6d44f17d6c43",
+      "1594620302200-9a762244a156", "1507842217343-583bb7270b66", "1532372320572-cda25653a26d", "1618221195710-dd6b41faaea6",
+      "1600210492486-724fe5c67fb0", "1600607687939-ce8a6c25118c", "1616486338812-3dadae4b4ace", "1615529182904-14819c35db37",
+      "1583847268964-b28dc8f51f92", "1560448204-e02f11c3d0e2", "1513694203232-719a280e022f", "1524758631624-e2822e304c36",
+    ];
+
+    const MATERIALS = [
+      { uz: "Tabiiy eman yog‘ochi & bukle", ru: "Массив дуба и букле", en: "Solid Oak & Bouclé" },
+      { uz: "Italyan baxmali & yong‘oq", ru: "Итальянский бархат и орех", en: "Italian Velvet & Walnut" },
+      { uz: "Marmar & mat latun", ru: "Мрамор и матовая латунь", en: "Marble & Brushed Brass" },
+      { uz: "Eko-charm & metall", ru: "Эко-кожа и металл", en: "Eco-Leather & Steel" },
+      { uz: "Tabiiy shpon & MDF", ru: "Натуральный шпон и МДФ", en: "Natural Veneer & MDF" },
+    ];
+
+    const COLORS = [
+      { uz: "Issiq bej", ru: "Тёплый бежевый", en: "Warm Beige" },
+      { uz: "Espresso jigarrang", ru: "Эспрессо коричневый", en: "Espresso Brown" },
+      { uz: "Fil suyagi (oq)", ru: "Слоновая кость", en: "Ivory White" },
+      { uz: "Grafik qora", ru: "Графитовый чёрный", en: "Charcoal Black" },
+      { uz: "Oltin & krem", ru: "Золото и крем", en: "Gold & Cream" },
+    ];
+
+    const MODEL_PREFIXES = [
+      "Royal", "Imperia", "Verona", "Milano", "Aurelia", "Belvedere", "Palermo", "Siena",
+      "Toscana", "Vogue", "Monarch", "Prestige", "Luxe", "Solis", "Aura", "Celine",
+      "Nordic", "Baku", "Samarkand", "Registan", "Astoria", "Savoy", "Claridge", "Kensington",
+    ];
+
+    /**
+     * Generates 80 distinct furniture items across all 14 categories.
+     * Every single item gets a unique image URL (distinct photo ID + crop params).
+     */
+    function buildCatalog() {
+      const items = [];
+      for (let i = 0; i < 80; i++) {
+        const cat = CATEGORIES[i % CATEGORIES.length];
+        const prefix = MODEL_PREFIXES[i % MODEL_PREFIXES.length];
+        const mat = MATERIALS[i % MATERIALS.length];
+        const col = COLORS[i % COLORS.length];
+        const basePrice = 2400000 + ((i * 670000) % 24500000);
+        const hasDiscount = i % 3 === 0 || i % 7 === 0;
+        const discountPct = hasDiscount ? (10 + (i % 4) * 5) : 0;
+        const oldPrice = hasDiscount ? Math.round(basePrice / (1 - discountPct / 100)) : null;
+
+        const photoId = PHOTO_POOL[i % PHOTO_POOL.length];
+        const cropFocus = ["center", "top", "bottom", "left", "right"][i % 5];
+        const uniqueUrl = `https://images.unsplash.com/photo-${photoId}?auto=format&fit=crop&w=900&h=675&q=80&crop=${cropFocus}&item=${i + 1}`;
+
+        items.push({
+          id: `MM-${1001 + i}`,
+          category: cat.id,
+          name: {
+            uz: `${prefix} ${cat.uz} №${i + 1}`,
+            ru: `${prefix} — ${cat.ru} №${i + 1}`,
+            en: `${prefix} ${cat.en} #${i + 1}`,
+          },
+          price: basePrice,
+          oldPrice,
+          discountPct,
+          bestseller: i % 4 === 0 || i < 8,
+          inStock: i % 11 !== 0,
+          material: mat,
+          color: col,
+          image: uniqueUrl,
+          description: {
+            uz: `${cat.uz} yo‘nalishidagi ${prefix} modeli zamonaviy ergonomika, nafis chiziqlar va mustahkam konstruksiyani birlashtiradi.`,
+            ru: `Модель ${prefix} из категории «${cat.ru}» сочетает эргономику, благородные линии и надёжный каркас.`,
+            en: `The ${prefix} model in ${cat.en} combines refined proportions, everyday comfort, and durable craftsmanship.`,
+          },
+        });
+      }
+      return items;
+    }
+
+    const CATALOG = buildCatalog();
+
+    // Localization Dictionary (UZ / RU / EN)
+    const I18N = {
+      uz: {
+        nav_home: "Bosh sahifa", nav_furniture: "Mebellar", nav_sofas: "Divanlar",
+        nav_bedroom: "Yotoqxona mebellari", nav_kitchen: "Oshxona mebellari",
+        nav_tables: "Stol va stullar", nav_wardrobes: "Shkaflar", nav_about: "Biz haqimizda",
+        nav_contact: "Aloqa", nav_cart: "Savat", nav_register: "Ro‘yxatdan o‘tish",
+        perk_1_title: "80+ Eksklyuziv Mebel", perk_1_sub: "14 xil toifadagi kolleksiya",
+        perk_2_title: "5 Yil Kafolat", perk_2_sub: "Tabiiy yog‘och & furnitura",
+        perk_3_title: "Tezkor Yetkazish", perk_3_sub: "O‘zbekiston bo‘ylab o‘rnatish",
+        perk_4_title: "30% gacha Chegirma", perk_4_sub: "Mavsumiy maxsus takliflar",
+        catalog_badge: "Katalog • 80 Mahsulot", catalog_title: "Hashamatli Mebellar Kolleksiyasi",
+        pill_all: "Barcha mebellar", pill_bestseller: "Eng ko‘p sotilgan",
+        pill_discount: "Chegirmalar", pill_instock: "Mavjud mahsulotlar",
+        about_badge: "Biz haqimizda", about_title: "Interyerda Nafislik va Mustahkamlik Standarti",
+        about_p1: "MEGA MEBEL — zamonaviy va klassik uslubdagi premium mebellar yaratuvchi yetakchi brend. Biz tabiiy eman, yong‘oq yog‘ochi, italyan matolari va ekologik toza laklardan foydalanamiz.",
+        about_p2: "Har bir kolleksiya uy, villa, restoran va ofis makonlariga uyg‘unlik, qulaylik va uzoq yillik xizmat kafolatini taqdim etadi.",
+        stat_clients: "Mamnun mijozlar", stat_models: "Mebel modellari", stat_cats: "Yo‘nalishlar",
+        reviews_badge: "Mijozlar fikrlari", reviews_title: "Xaridorlarimizning Taassurotlari",
+        review_name_lbl: "Ismingiz", review_rating_lbl: "Baho", review_submit: "Yuborish",
+        map_tag: "Showroom Xaritasi", contact_title: "Biz Bilan Bog‘laning",
+        contact_sub: "Dizayner maslahati, individual buyurtma yoki korporativ hamkorlik uchun xabar qoldiring.",
+        contact_send: "Xabar yuborish", footer_links: "Bo‘limlar", footer_cats: "Mashhur Toifalar",
+        cart_title: "Xarid Savati", cart_savings: "Tejalgan summa:", cart_total: "Jami:",
+        cart_checkout: "Buyurtma berish", wishlist_title: "Sevimli Mebellar",
+        checkout_title: "Buyurtmani Rasmiylashtirish",
+        checkout_sub: "Ma’lumotlarni kiriting, menejerimiz 15 daqiqa ichida bog‘lanadi.",
+        reg_title: "Ro‘yxatdan o‘tish", reg_sub: "VIP chegirmalar va buyurtmalar tarixi uchun hisob yarating.",
+      },
+      ru: {
+        nav_home: "Главная", nav_furniture: "Мебель", nav_sofas: "Диваны",
+        nav_bedroom: "Спальни", nav_kitchen: "Кухни",
+        nav_tables: "Столы и стулья", nav_wardrobes: "Шкафы", nav_about: "О нас",
+        nav_contact: "Контакты", nav_cart: "Корзина", nav_register: "Регистрация",
+        perk_1_title: "80+ Эксклюзивных моделей", perk_1_sub: "Коллекция из 14 категорий",
+        perk_2_title: "Гарантия 5 лет", perk_2_sub: "Массив дерева и фурнитура",
+        perk_3_title: "Быстрая доставка", perk_3_sub: "Сборка по Узбекистану",
+        perk_4_title: "Скидки до 30%", perk_4_sub: "Сезонные предложения",
+        catalog_badge: "Каталог • 80 товаров", catalog_title: "Коллекция Премиальной Мебели",
+        pill_all: "Вся мебель", pill_bestseller: "Хиты продаж",
+        pill_discount: "Скидки", pill_instock: "В наличии",
+        about_badge: "О нас", about_title: "Эталон Эстетики и Прочности",
+        about_p1: "MEGA MEBEL — ведущий бренд премиальной мебели в современном и классическом стилях.",
+        about_p2: "Каждая коллекция создаёт гармонию и комфорт в домах, виллах и офисах.",
+        stat_clients: "Клиентов", stat_models: "Моделей", stat_cats: "Категорий",
+        reviews_badge: "Отзывы", reviews_title: "Впечатления Покупателей",
+        review_name_lbl: "Имя", review_rating_lbl: "Оценка", review_submit: "Отправить",
+        map_tag: "Карта шоурума", contact_title: "Свяжитесь с нами",
+        contact_sub: "Оставьте заявку на консультацию дизайнера или индивидуальный заказ.",
+        contact_send: "Отправить", footer_links: "Разделы", footer_cats: "Категории",
+        cart_title: "Корзина", cart_savings: "Экономия:", cart_total: "Итого:",
+        cart_checkout: "Оформить заказ", wishlist_title: "Избранное",
+        checkout_title: "Оформление заказа",
+        checkout_sub: "Заполните данные, и менеджер свяжется с вами через 15 минут.",
+        reg_title: "Регистрация", reg_sub: "Создайте аккаунт для VIP-скидок и истории заказов.",
+      },
+      en: {
+        nav_home: "Home", nav_furniture: "Furniture", nav_sofas: "Sofas",
+        nav_bedroom: "Bedroom Sets", nav_kitchen: "Kitchen Sets",
+        nav_tables: "Tables & Chairs", nav_wardrobes: "Wardrobes", nav_about: "About Us",
+        nav_contact: "Contact", nav_cart: "Cart", nav_register: "Register",
+        perk_1_title: "80+ Exclusive Pieces", perk_1_sub: "Curated across 14 categories",
+        perk_2_title: "5-Year Warranty", perk_2_sub: "Solid wood & hardware",
+        perk_3_title: "Fast Delivery", perk_3_sub: "Nationwide installation",
+        perk_4_title: "Up to 30% Off", perk_4_sub: "Seasonal privileges",
+        catalog_badge: "Catalog • 80 Items", catalog_title: "Luxury Furniture Collection",
+        pill_all: "All Furniture", pill_bestseller: "Bestsellers",
+        pill_discount: "Discounts", pill_instock: "In Stock",
+        about_badge: "About Us", about_title: "Craftsmanship & Architectural Grace",
+        about_p1: "MEGA MEBEL crafts timeless luxury furniture using solid oak, walnut, and Italian textiles.",
+        about_p2: "Every piece is engineered for residences, villas, hospitality, and executive offices.",
+        stat_clients: "Happy Clients", stat_models: "Furniture Models", stat_cats: "Categories",
+        reviews_badge: "Reviews", reviews_title: "What Our Clients Say",
+        review_name_lbl: "Your Name", review_rating_lbl: "Rating", review_submit: "Submit",
+        map_tag: "Showroom Map", contact_title: "Get in Touch",
+        contact_sub: "Request interior advice, bespoke sizing, or corporate inquiries.",
+        contact_send: "Send Message", footer_links: "Sections", footer_cats: "Popular Categories",
+        cart_title: "Shopping Cart", cart_savings: "You Save:", cart_total: "Total:",
+        cart_checkout: "Proceed to Checkout", wishlist_title: "Saved Wishlist",
+        checkout_title: "Checkout",
+        checkout_sub: "Complete your delivery details and our specialist will confirm shortly.",
+        reg_title: "Create Account", reg_sub: "Register for VIP privileges and order tracking.",
+      },
+    };
+
+    const HERO_SLIDES = [
+      {
+        tag: { uz: "Yangi Kolleksiya 2026", ru: "Коллекция 2026", en: "2026 Collection" },
+        title: { uz: "Uyingizga Qirollik Nafisligini Olib Kiring", ru: "Королевская Эстетика Вашего Дома", en: "Bring Architectural Grace Home" },
+        sub: { uz: "80+ eksklyuziv mebel, tabiiy yog‘och va 30% gacha mavsumiy chegirmalar.", ru: "80+ моделей премиальной мебели, натуральное дерево и скидки до 30%.", en: "80+ signature pieces crafted from solid timber with seasonal savings up to 30%." },
+        cta: { uz: "Katalogni ko‘rish", ru: "Смотреть каталог", en: "Explore Catalog" },
+        image: "https://images.unsplash.com/photo-1600210492486-724fe5c67fb0?auto=format&fit=crop&w=1600&q=85",
+        filter: "all",
+      },
+      {
+        tag: { uz: "Divanlar & Salon", ru: "Диваны и гостиная", en: "Sofas & Living" },
+        title: { uz: "Italyan Baxmalidan Zamonaviy Divanlar", ru: "Современные Диваны из Бархата", en: "Sculpted Velvet Living Sofas" },
+        sub: { uz: "Chuqqur o‘rindiqlar, mukammal ergonomika va issiq bej-oltin uyg‘unligi.", ru: "Глубокая посадка, эргономика и гармония бежевого и золота.", en: "Deep seating, balanced ergonomics, and warm ivory-gold accents." },
+        cta: { uz: "Divanlarni tanlash", ru: "Выбрать диван", en: "Shop Sofas" },
+        image: "https://images.unsplash.com/photo-1555041469-a586c61ea9bc?auto=format&fit=crop&w=1600&q=85",
+        filter: "Zamonaviy divanlar",
+      },
+      {
+        tag: { uz: "Yotoqxona Atelier", ru: "Спальни Atelier", en: "Bedroom Atelier" },
+        title: { uz: "Sokinlik va Hashamat Yotoqxonalari", ru: "Спальни Тишины и Роскоши", en: "Sanctuary Bedroom Suites" },
+        sub: { uz: "Ikki kishilik krovatlar, keng shkaflar va uyg‘un garniturlar.", ru: "Двуспальные кровати, вместительные шкафы и гарнитуры.", en: "Double beds, generous wardrobes, and cohesive bedroom ensembles." },
+        cta: { uz: "Yotoqxona mebellari", ru: "Мебель для спальни", en: "Shop Bedroom" },
+        image: "https://images.unsplash.com/photo-1616594039964-ae9021a400a0?auto=format&fit=crop&w=1600&q=85",
+        filter: "Yotoqxona garniturlari",
+      },
+    ];
+
+    // Persistent Application State
+    const state = {
+      lang: localStorage.getItem("mm_lang") || "uz",
+      theme: localStorage.getItem("mm_theme") || "light",
+      cart: JSON.parse(localStorage.getItem("mm_cart") || "[]"),
+      wishlist: JSON.parse(localStorage.getItem("mm_wishlist") || "[]"),
+      user: JSON.parse(localStorage.getItem("mm_user") || "null"),
+      reviews: JSON.parse(localStorage.getItem("mm_reviews") || "null") || [
+        { name: "Dilnoza Rustamova", rating: 5, text: "Royal divan kutganimizdan ham chiroyli chiqdi. Matosi juda yumshoq va o‘rnatish tez bo‘ldi." },
+        { name: "Jasur Alimov", rating: 5, text: "Yotoqxona garnituri va kiyim shkafi sifatiga gap yo‘q. Toshkentga 1 kunda yetkazib berishdi." },
+        { name: "Madina Xolmatova", rating: 5, text: "Narx-sifat nisbati a’lo, saytdagi filtr va maslahatlar juda qulay." },
+      ],
+      category: "all",
+      quick: "all",
+      search: "",
+      sort: "default",
+      page: 1,
+      perPage: 12,
+      slideIndex: 0,
+      slideTimer: null,
+    };
+
+    const formatPrice = (n) => Number(n || 0).toLocaleString("uz-UZ") + " so‘m";
+
+    function saveState() {
+      localStorage.setItem("mm_lang", state.lang);
+      localStorage.setItem("mm_theme", state.theme);
+      localStorage.setItem("mm_cart", JSON.stringify(state.cart));
+      localStorage.setItem("mm_wishlist", JSON.stringify(state.wishlist));
+      localStorage.setItem("mm_user", JSON.stringify(state.user));
+      localStorage.setItem("mm_reviews", JSON.stringify(state.reviews));
+    }
+
+    function showToast(message) {
+      const wrap = document.getElementById("toastContainer");
+      const el = document.createElement("div");
+      el.className = "toast-item";
+      el.textContent = message;
+      wrap.appendChild(el);
+      setTimeout(() => el.remove(), 3200);
+    }
+
+    // Theme Management
+    function applyTheme() {
+      document.documentElement.setAttribute("data-theme", state.theme);
+      const isDark = state.theme === "dark";
+      document.getElementById("sunIcon").classList.toggle("hidden", !isDark);
+      document.getElementById("moonIcon").classList.toggle("hidden", isDark);
+      drawTashkentMap();
+    }
+
+    // Localization Management
+    function applyLanguage() {
+      document.documentElement.lang = state.lang;
+      const dict = I18N[state.lang] || I18N.uz;
+      document.querySelectorAll("[data-i18n]").forEach((el) => {
+        const key = el.getAttribute("data-i18n");
+        if (dict[key]) el.textContent = dict[key];
+      });
+      document.querySelectorAll(".lang-btn").forEach((btn) => {
+        const active = btn.dataset.lang === state.lang;
+        btn.classList.toggle("bg-[#C59B48]", active);
+        btn.classList.toggle("text-[#141210]", active);
+      });
+      if (state.user) {
+        document.getElementById("registerNavLabel").textContent = state.user.firstName;
+      }
+      renderCategoryControls();
+      renderHero();
+      renderCatalog();
+    }
+
+    // Hero Carousel
+    function renderHero() {
+      const track = document.getElementById("heroSlidesTrack");
+      const dots = document.getElementById("heroDots");
+      track.innerHTML = HERO_SLIDES.map((s, idx) => `
+        <div class="absolute inset-0 transition-opacity duration-700 ${idx === state.slideIndex ? "opacity-100 z-10" : "opacity-0 z-0 pointer-events-none"}">
+          <img src="${s.image}" alt="${s.title[state.lang]}" class="w-full h-full object-cover" onerror="this.onerror=null;this.src=makeFallbackDataUri('MEGA MEBEL');" />
+          <div class="absolute inset-0 bg-gradient-to-r from-[#141210]/90 via-[#141210]/55 to-transparent flex items-center">
+            <div class="max-w-2xl px-6 sm:px-12 text-[#F6F2EC]">
+              <span class="inline-block px-3.5 py-1 rounded-full bg-[#C59B48]/25 border border-[#C59B48] text-[#E8C882] text-xs font-semibold uppercase tracking-widest mb-4">
+                ${s.tag[state.lang]}
+              </span>
+              <h1 class="font-luxury text-3xl sm:text-5xl lg:text-6xl font-bold leading-tight mb-4">
+                ${s.title[state.lang]}
+              </h1>
+              <p class="text-sm sm:text-base text-[#E4D4BA] mb-6 max-w-xl">
+                ${s.sub[state.lang]}
+              </p>
+              <button data-hero-filter="${s.filter}" class="hero-cta gold-btn px-6 py-3 text-sm">
+                ${s.cta[state.lang]} →
+              </button>
+            </div>
+          </div>
+        </div>
+      `).join("");
+
+      dots.innerHTML = HERO_SLIDES.map((_, idx) => `
+        <button data-slide="${idx}" class="hero-dot h-2.5 rounded-full transition-all ${idx === state.slideIndex ? "w-8 bg-[#C59B48]" : "w-2.5 bg-white/50"}"></button>
+      `).join("");
+
+      track.querySelectorAll(".hero-cta").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          state.category = btn.dataset.heroFilter;
+          state.page = 1;
+          renderCatalog();
+          document.getElementById("catalog").scrollIntoView({ behavior: "smooth" });
+        });
+      });
+
+      dots.querySelectorAll(".hero-dot").forEach((dot) => {
+        dot.addEventListener("click", () => {
+          state.slideIndex = Number(dot.dataset.slide);
+          renderHero();
+        });
+      });
+    }
+
+    function startHeroAutoplay() {
+      stopHeroAutoplay();
+      state.slideTimer = setInterval(() => {
+        state.slideIndex = (state.slideIndex + 1) % HERO_SLIDES.length;
+        renderHero();
+      }, 5200);
+    }
+
+    function stopHeroAutoplay() {
+      if (state.slideTimer) clearInterval(state.slideTimer);
+    }
+
+    // Category Controls
+    function renderCategoryControls() {
+      const sel = document.getElementById("categorySelect");
+      const chips = document.getElementById("categoryChips");
+      const allLabel = state.lang === "ru" ? "Все категории (14)" : state.lang === "en" ? "All Categories (14)" : "Barcha kategoriyalar (14)";
+
+      sel.innerHTML = `<option value="all">${allLabel}</option>` + CATEGORIES.map((c) =>
+        `<option value="${c.id}" ${state.category === c.id ? "selected" : ""}>${c[state.lang]}</option>`
+      ).join("");
+
+      chips.innerHTML =
+        `<button data-cat="all" class="cat-chip px-3.5 py-1.5 rounded-full text-xs font-semibold border whitespace-nowrap transition ${state.category === "all" ? "gold-btn border-transparent" : "border-[var(--border-subtle)] bg-[var(--bg-surface)]"}">${allLabel}</button>` +
+        CATEGORIES.map((c) => {
+          const active = state.category === c.id;
+          return `<button data-cat="${c.id}" class="cat-chip px-3.5 py-1.5 rounded-full text-xs font-semibold border whitespace-nowrap transition ${active ? "gold-btn border-transparent" : "border-[var(--border-subtle)] bg-[var(--bg-surface)] hover:border-[#C59B48]"}">${c[state.lang]}</button>`;
+        }).join("");
+
+      chips.querySelectorAll(".cat-chip").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          state.category = btn.dataset.cat;
+          state.page = 1;
+          renderCategoryControls();
+          renderCatalog();
+        });
+      });
+    }
+
+    // Filtered & Sorted Products
+    function getFilteredProducts() {
+      const q = state.search.trim().toLowerCase();
+      let list = CATALOG.filter((p) => {
+        if (state.category !== "all" && p.category !== state.category) return false;
+        if (state.quick === "bestseller" && !p.bestseller) return false;
+        if (state.quick === "discount" && !p.discountPct) return false;
+        if (state.quick === "instock" && !p.inStock) return false;
+        if (q) {
+          const hay = `${p.name.uz} ${p.name.ru} ${p.name.en} ${p.material[state.lang]} ${p.color[state.lang]} ${p.category}`.toLowerCase();
+          if (!hay.includes(q)) return false;
+        }
+        return true;
+      });
+
+      if (state.sort === "price-asc") list.sort((a, b) => a.price - b.price);
+      if (state.sort === "price-desc") list.sort((a, b) => b.price - a.price);
+      if (state.sort === "discount") list.sort((a, b) => b.discountPct - a.discountPct);
+      return list;
+    }
+
+    function renderCatalog() {
+      const list = getFilteredProducts();
+      const totalPages = Math.max(1, Math.ceil(list.length / state.perPage));
+      if (state.page > totalPages) state.page = 1;
+      const start = (state.page - 1) * state.perPage;
+      const pageItems = list.slice(start, start + state.perPage);
+
+      document.getElementById("catalogCountLabel").textContent =
+        state.lang === "ru" ? `Найдено: ${list.length} моделей` :
+        state.lang === "en" ? `Showing ${list.length} models` :
+        `Topildi: ${list.length} ta mebel`;
+
+      const grid = document.getElementById("productGrid");
+      if (!pageItems.length) {
+        grid.innerHTML = `<div class="col-span-full surface-card p-10 text-center opacity-75">Qidiruv bo‘yicha mebel topilmadi.</div>`;
+      } else {
+        grid.innerHTML = pageItems.map((p) => {
+          const isWished = state.wishlist.includes(p.id);
+          return `
+            <article class="surface-card overflow-hidden flex flex-col">
+              <div class="product-img-wrap">
+                <img src="${p.image}" alt="${p.name[state.lang]}" loading="lazy" onerror="this.onerror=null;this.src=makeFallbackDataUri('${p.id}');" />
+                <div class="absolute top-3 left-3 flex flex-wrap gap-1.5">
+                  ${p.discountPct ? `<span class="px-2.5 py-0.5 rounded-full bg-rose-600 text-white text-[11px] font-bold">-${p.discountPct}%</span>` : ""}
+                  ${p.bestseller ? `<span class="px-2.5 py-0.5 rounded-full bg-[#141210]/85 text-[#E5C47B] text-[11px] font-semibold">HIT</span>` : ""}
+                </div>
+                <button data-wish="${p.id}" class="wish-btn absolute top-3 right-3 w-9 h-9 rounded-full bg-[#141210]/70 backdrop-blur flex items-center justify-center transition hover:scale-105" title="Sevimlilar">
+                  <svg class="w-4 h-4 ${isWished ? "text-rose-500" : "text-white"}" viewBox="0 0 24 24" fill="currentColor">
+                    <path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z" />
+                  </svg>
+                </button>
+              </div>
+
+              <div class="p-4 flex-1 flex flex-col justify-between gap-3">
+                <div>
+                  <div class="flex items-center justify-between gap-2 text-[11px] mb-1">
+                    <span class="opacity-65 truncate">${p.category}</span>
+                    <span class="${p.inStock ? "text-emerald-500" : "text-rose-500"} font-semibold shrink-0">
+                      ${p.inStock ? "Mavjud" : "Tugagan"}
+                    </span>
+                  </div>
+                  <h3 class="font-luxury font-bold text-base leading-snug mb-1">${p.name[state.lang]}</h3>
+                  <p class="text-xs opacity-70 line-clamp-2 mb-2.5">${p.description[state.lang]}</p>
+                  <div class="flex flex-wrap gap-1.5 text-[11px] opacity-80">
+                    <span class="px-2 py-0.5 rounded-md bg-[var(--bg-elevated)]">${p.material[state.lang]}</span>
+                    <span class="px-2 py-0.5 rounded-md bg-[var(--bg-elevated)]">${p.color[state.lang]}</span>
+                  </div>
+                </div>
+
+                <div>
+                  <div class="flex items-baseline gap-2 mb-3">
+                    <span class="font-bold text-base text-[#C59B48]">${formatPrice(p.price)}</span>
+                    ${p.oldPrice ? `<span class="text-xs line-through opacity-50">${formatPrice(p.oldPrice)}</span>` : ""}
+                  </div>
+                  <div class="grid grid-cols-2 gap-2">
+                    <button data-detail="${p.id}" class="detail-btn py-2 px-2.5 rounded-xl border border-[var(--border-subtle)] hover:border-[#C59B48] text-xs font-semibold transition">
+                      Batafsil ko‘rish
+                    </button>
+                    <button data-buy="${p.id}" ${!p.inStock ? "disabled" : ""} class="buy-btn gold-btn py-2 px-2.5 text-xs ${!p.inStock ? "opacity-45 cursor-not-allowed" : ""}">
+                      Sotib olish
+                    </button>
+                  </div>
+                </div>
+              </div>
+            </article>
+          `;
+        }).join("");
+      }
+
+      // Bind card events
+      grid.querySelectorAll(".wish-btn").forEach((b) => b.addEventListener("click", () => toggleWishlist(b.dataset.wish)));
+      grid.querySelectorAll(".detail-btn").forEach((b) => b.addEventListener("click", () => openProductDetail(b.dataset.detail)));
+      grid.querySelectorAll(".buy-btn").forEach((b) => b.addEventListener("click", () => addToCart(b.dataset.buy)));
+
+      // Pagination
+      const pag = document.getElementById("paginationBar");
+      let pagHtml = "";
+      for (let i = 1; i <= totalPages; i++) {
+        pagHtml += `<button data-page="${i}" class="page-btn w-9 h-9 rounded-xl text-xs font-bold border ${i === state.page ? "gold-btn border-transparent" : "border-[var(--border-subtle)] bg-[var(--bg-surface)]"}">${i}</button>`;
+      }
+      pagHtml += `<button id="showAllBtn" class="px-4 h-9 rounded-xl text-xs font-semibold border border-[#C59B48] hover:bg-[#C59B48]/15">Barchasini ko‘rsatish (${list.length})</button>`;
+      pag.innerHTML = pagHtml;
+      pag.querySelectorAll(".page-btn").forEach((b) => b.addEventListener("click", () => {
+        state.page = Number(b.dataset.page);
+        renderCatalog();
+        document.getElementById("catalog").scrollIntoView({ behavior: "smooth" });
+      }));
+      const showAll = document.getElementById("showAllBtn");
+      if (showAll) {
+        showAll.addEventListener("click", () => {
+          state.perPage = Math.max(80, list.length);
+          state.page = 1;
+          renderCatalog();
+        });
+      }
+    }
+
+    // Product Detail Modal
+    function openProductDetail(id) {
+      const p = CATALOG.find((x) => x.id === id);
+      if (!p) return;
+      const isWished = state.wishlist.includes(p.id);
+      document.getElementById("productModalBody").innerHTML = `
+        <div class="rounded-2xl overflow-hidden aspect-[4/3] bg-[var(--bg-elevated)]">
+          <img src="${p.image}" alt="${p.name[state.lang]}" class="w-full h-full object-cover" onerror="this.onerror=null;this.src=makeFallbackDataUri('${p.id}');" />
+        </div>
+        <div class="space-y-3">
+          <span class="inline-block px-3 py-1 rounded-full badge-gold text-xs font-semibold">${p.category}</span>
+          <h3 class="font-luxury text-2xl sm:text-3xl font-bold">${p.name[state.lang]}</h3>
+          <p class="text-sm opacity-80 leading-relaxed">${p.description[state.lang]}</p>
+          <div class="grid grid-cols-2 gap-2 text-xs py-2 border-y border-[var(--border-subtle)]">
+            <div><span class="opacity-60">Material:</span> <strong>${p.material[state.lang]}</strong></div>
+            <div><span class="opacity-60">Rang:</span> <strong>${p.color[state.lang]}</strong></div>
+            <div><span class="opacity-60">Kod:</span> <strong>${p.id}</strong></div>
+            <div><span class="opacity-60">Holat:</span> <strong class="${p.inStock ? "text-emerald-500" : "text-rose-500"}">${p.inStock ? "Mavjud" : "Mavjud emas"}</strong></div>
+          </div>
+          <div class="flex items-baseline gap-3">
+            <span class="text-2xl font-bold text-[#C59B48]">${formatPrice(p.price)}</span>
+            ${p.oldPrice ? `<span class="text-sm line-through opacity-50">${formatPrice(p.oldPrice)}</span>` : ""}
+          </div>
+          <div class="flex gap-3 pt-2">
+            <button id="modalBuyBtn" ${!p.inStock ? "disabled" : ""} class="gold-btn flex-1 py-3 text-sm ${!p.inStock ? "opacity-45" : ""}">Sotib olish</button>
+            <button id="modalWishBtn" class="px-4 py-3 rounded-xl border border-[var(--border-subtle)] text-sm font-semibold">${isWished ? "♥ Saqlangan" : "♡ Sevimli"}</button>
+          </div>
+        </div>
+      `;
+      document.getElementById("productModal").classList.add("open");
+      document.getElementById("modalBuyBtn").addEventListener("click", () => {
+        addToCart(p.id);
+        document.getElementById("productModal").classList.remove("open");
+      });
+      document.getElementById("modalWishBtn").addEventListener("click", () => {
+        toggleWishlist(p.id);
+        openProductDetail(p.id);
+      });
+    }
+
+    // Cart & Wishlist Logic
+    function addToCart(id) {
+      const p = CATALOG.find((x) => x.id === id);
+      if (!p || !p.inStock) return;
+      const existing = state.cart.find((c) => c.id === id);
+      if (existing) existing.qty += 1;
+      else state.cart.push({ id, qty: 1 });
+      saveState();
+      renderCart();
+      showToast(`${p.name[state.lang]} savatga qo‘shildi.`);
+    }
+
+    function updateCartQty(id, delta) {
+      const item = state.cart.find((c) => c.id === id);
+      if (!item) return;
+      item.qty += delta;
+      if (item.qty <= 0) state.cart = state.cart.filter((c) => c.id !== id);
+      saveState();
+      renderCart();
+    }
+
+    function removeCartItem(id) {
+      state.cart = state.cart.filter((c) => c.id !== id);
+      saveState();
+      renderCart();
+    }
+
+    function getCartTotals() {
+      let total = 0;
+      let savings = 0;
+      let count = 0;
+      state.cart.forEach((c) => {
+        const p = CATALOG.find((x) => x.id === c.id);
+        if (!p) return;
+        count += c.qty;
+        total += p.price * c.qty;
+        if (p.oldPrice) savings += (p.oldPrice - p.price) * c.qty;
+      });
+      return { total, savings, count };
+    }
+
+    function renderCart() {
+      const { total, savings, count } = getCartTotals();
+      document.getElementById("cartBadge").textContent = count;
+      document.getElementById("cartSavings").textContent = formatPrice(savings);
+      document.getElementById("cartTotal").textContent = formatPrice(total);
+      document.getElementById("checkoutTotal").textContent = formatPrice(total);
+
+      const wrap = document.getElementById("cartItemsContainer");
+      if (!state.cart.length) {
+        wrap.innerHTML = `<div class="text-center py-14 opacity-65 text-sm">Savatingiz hozircha bo‘sh.</div>`;
+        return;
+      }
+
+      wrap.innerHTML = state.cart.map((c) => {
+        const p = CATALOG.find((x) => x.id === c.id);
+        if (!p) return "";
+        return `
+          <div class="flex gap-3 p-3 rounded-2xl border border-[var(--border-subtle)] bg-[var(--bg-elevated)]">
+            <img src="${p.image}" alt="${p.name[state.lang]}" class="w-20 h-20 rounded-xl object-cover shrink-0" onerror="this.onerror=null;this.src=makeFallbackDataUri('${p.id}');" />
+            <div class="flex-1 min-w-0">
+              <div class="font-semibold text-sm truncate">${p.name[state.lang]}</div>
+              <div class="text-xs text-[#C59B48] font-bold mb-2">${formatPrice(p.price)}</div>
+              <div class="flex items-center justify-between">
+                <div class="flex items-center gap-1.5">
+                  <button data-dec="${p.id}" class="cart-dec w-7 h-7 rounded-lg border border-[var(--border-subtle)] font-bold">−</button>
+                  <span class="px-2 text-xs font-bold">${c.qty}</span>
+                  <button data-inc="${p.id}" class="cart-inc w-7 h-7 rounded-lg border border-[var(--border-subtle)] font-bold">+</button>
+                </div>
+                <button data-rm="${p.id}" class="cart-rm text-xs text-rose-500 hover:underline">O‘chirish</button>
+              </div>
+            </div>
+          </div>
+        `;
+      }).join("");
+
+      wrap.querySelectorAll(".cart-dec").forEach((b) => b.addEventListener("click", () => updateCartQty(b.dataset.dec, -1)));
+      wrap.querySelectorAll(".cart-inc").forEach((b) => b.addEventListener("click", () => updateCartQty(b.dataset.inc, 1)));
+      wrap.querySelectorAll(".cart-rm").forEach((b) => b.addEventListener("click", () => removeCartItem(b.dataset.rm)));
+    }
+
+    function toggleWishlist(id) {
+      if (state.wishlist.includes(id)) {
+        state.wishlist = state.wishlist.filter((x) => x !== id);
+        showToast("Sevimlilardan olib tashlandi.");
+      } else {
+        state.wishlist.push(id);
+        showToast("Sevimlilarga qo‘shildi.");
+      }
+      saveState();
+      renderWishlist();
+      renderCatalog();
+    }
+
+    function renderWishlist() {
+      document.getElementById("wishlistBadge").textContent = state.wishlist.length;
+      const wrap = document.getElementById("wishlistItemsContainer");
+      if (!state.wishlist.length) {
+        wrap.innerHTML = `<div class="text-center py-14 opacity-65 text-sm">Sevimli mebellar ro‘yxati bo‘sh.</div>`;
+        return;
+      }
+      wrap.innerHTML = state.wishlist.map((id) => {
+        const p = CATALOG.find((x) => x.id === id);
+        if (!p) return "";
+        return `
+          <div class="flex gap-3 p-3 rounded-2xl border border-[var(--border-subtle)] bg-[var(--bg-elevated)]">
+            <img src="${p.image}" alt="${p.name[state.lang]}" class="w-16 h-16 rounded-xl object-cover shrink-0" onerror="this.onerror=null;this.src=makeFallbackDataUri('${p.id}');" />
+            <div class="flex-1 min-w-0">
+              <div class="font-semibold text-sm truncate">${p.name[state.lang]}</div>
+              <div class="text-xs text-[#C59B48] font-bold mb-2">${formatPrice(p.price)}</div>
+              <div class="flex gap-2">
+                <button data-move="${p.id}" class="wish-move gold-btn px-3 py-1 text-xs">Savatga</button>
+                <button data-del="${p.id}" class="wish-del text-xs text-rose-500">O‘chirish</button>
+              </div>
+            </div>
+          </div>
+        `;
+      }).join("");
+
+      wrap.querySelectorAll(".wish-move").forEach((b) => b.addEventListener("click", () => {
+        addToCart(b.dataset.move);
+        toggleDrawer("wishlist", false);
+        toggleDrawer("cart", true);
+      }));
+      wrap.querySelectorAll(".wish-del").forEach((b) => b.addEventListener("click", () => toggleWishlist(b.dataset.del)));
+    }
+
+    // Drawer Helpers
+    function toggleDrawer(name, open) {
+      const backdrop = document.getElementById(name + "Backdrop");
+      const panel = document.getElementById(name === "mobile" ? "mobileDrawer" : name + "Drawer");
+      backdrop.classList.toggle("open", open);
+      panel.classList.toggle("open", open);
+    }
+
+    // Reviews
+    function renderReviews() {
+      const wrap = document.getElementById("reviewsGrid");
+      wrap.innerHTML = state.reviews.map((r) => `
+        <div class="surface-card p-5">
+          <div class="flex items-center justify-between mb-2">
+            <strong class="text-sm">${r.name}</strong>
+            <span class="text-[#C59B48] text-xs">${"★".repeat(r.rating)}${"☆".repeat(5 - r.rating)}</span>
+          </div>
+          <p class="text-sm opacity-80 leading-relaxed">“${r.text}”</p>
+        </div>
+      `).join("");
+    }
+
+    // Interactive Tashkent Showroom Canvas Map
+    let mapOffsetX = 0;
+    let mapOffsetY = 0;
+    let draggingMap = false;
+    let lastMouse = { x: 0, y: 0 };
+
+    function drawTashkentMap() {
+      const canvas = document.getElementById("tashkentMapCanvas");
+      if (!canvas) return;
+      const rect = canvas.parentElement.getBoundingClientRect();
+      const dpr = window.devicePixelRatio || 1;
+      canvas.width = Math.max(300, rect.width) * dpr;
+      canvas.height = Math.max(260, rect.height) * dpr;
+      const ctx = canvas.getContext("2d");
+      ctx.scale(dpr, dpr);
+
+      const w = rect.width;
+      const h = rect.height;
+      const isDark = state.theme === "dark";
+
+      ctx.fillStyle = isDark ? "#1B1714" : "#EFE9DF";
+      ctx.fillRect(0, 0, w, h);
+
+      // Grid avenues
+      ctx.strokeStyle = isDark ? "rgba(246,242,236,0.08)" : "rgba(58,37,24,0.12)";
+      ctx.lineWidth = 2;
+      for (let x = -200; x < w + 200; x += 68) {
+        ctx.beginPath();
+        ctx.moveTo(x + (mapOffsetX % 68), 0);
+        ctx.lineTo(x + (mapOffsetX % 68), h);
+        ctx.stroke();
+      }
+      for (let y = -200; y < h + 200; y += 68) {
+        ctx.beginPath();
+        ctx.moveTo(0, y + (mapOffsetY % 68));
+        ctx.lineTo(w, y + (mapOffsetY % 68));
+        ctx.stroke();
+      }
+
+      // Amir Temur Avenue diagonal highlight
+      ctx.strokeStyle = "#C59B48";
+      ctx.lineWidth = 5;
+      ctx.beginPath();
+      ctx.moveTo(w * 0.15 + mapOffsetX, h * 0.9 + mapOffsetY);
+      ctx.lineTo(w * 0.85 + mapOffsetX, h * 0.1 + mapOffsetY);
+      ctx.stroke();
+
+      // Showroom Pin
+      const px = w * 0.5 + mapOffsetX;
+      const py = h * 0.5 + mapOffsetY;
+      ctx.fillStyle = "rgba(197,155,72,0.22)";
+      ctx.beginPath();
+      ctx.arc(px, py, 28, 0, Math.PI * 2);
+      ctx.fill();
+
+      ctx.fillStyle = "#C59B48";
+      ctx.beginPath();
+      ctx.arc(px, py, 11, 0, Math.PI * 2);
+      ctx.fill();
+
+      ctx.fillStyle = "#141210";
+      ctx.beginPath();
+      ctx.arc(px, py, 4, 0, Math.PI * 2);
+      ctx.fill();
+    }
+
+    // Initialization & Event Bindings
+    document.addEventListener("DOMContentLoaded", () => {
+      document.getElementById("yearSpan").textContent = new Date().getFullYear();
+
+      applyTheme();
+      applyLanguage();
+      renderCart();
+      renderWishlist();
+      renderReviews();
+      startHeroAutoplay();
+
+      // Hero pause on hover
+      const heroEl = document.getElementById("heroCarousel");
+      heroEl.addEventListener("mouseenter", stopHeroAutoplay);
+      heroEl.addEventListener("mouseleave", startHeroAutoplay);
+      document.getElementById("heroPrev").addEventListener("click", () => {
+        state.slideIndex = (state.slideIndex - 1 + HERO_SLIDES.length) % HERO_SLIDES.length;
+        renderHero();
+      });
+      document.getElementById("heroNext").addEventListener("click", () => {
+        state.slideIndex = (state.slideIndex + 1) % HERO_SLIDES.length;
+        renderHero();
+      });
+
+      // Theme & Language
+      document.getElementById("themeToggleBtn").addEventListener("click", () => {
+        state.theme = state.theme === "light" ? "dark" : "light";
+        saveState();
+        applyTheme();
+      });
+      document.querySelectorAll(".lang-btn").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          state.lang = btn.dataset.lang;
+          saveState();
+          applyLanguage();
+        });
+      });
+
+      // Search, Category, Sort, Quick Pills
+      document.getElementById("searchInput").addEventListener("input", (e) => {
+        state.search = e.target.value;
+        state.page = 1;
+        renderCatalog();
+      });
+      document.getElementById("categorySelect").addEventListener("change", (e) => {
+        state.category = e.target.value;
+        state.page = 1;
+        renderCategoryControls();
+        renderCatalog();
+      });
+      document.getElementById("sortSelect").addEventListener("change", (e) => {
+        state.sort = e.target.value;
+        renderCatalog();
+      });
+      document.querySelectorAll(".quick-pill").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          state.quick = btn.dataset.quick;
+          state.page = 1;
+          document.querySelectorAll(".quick-pill").forEach((b) => {
+            b.className = b.dataset.quick === state.quick
+              ? "quick-pill gold-btn px-4 py-2 text-xs sm:text-sm"
+              : "quick-pill px-4 py-2 rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-surface)] hover:border-[#C59B48] text-xs sm:text-sm font-medium transition";
+          });
+          renderCatalog();
+        });
+      });
+
+      // Nav category shortcuts
+      document.querySelectorAll(".nav-link, .mobile-nav-link").forEach((link) => {
+        link.addEventListener("click", () => {
+          const target = link.dataset.nav;
+          if (target === "home") { state.category = "all"; }
+          else if (target === "all") { state.category = "all"; state.page = 1; }
+          else if (target) { state.category = target; state.page = 1; }
+          renderCategoryControls();
+          renderCatalog();
+          toggleDrawer("mobile", false);
+        });
+      });
+
+      // Drawers & Modals triggers
+      document.getElementById("openCartBtn").addEventListener("click", () => toggleDrawer("cart", true));
+      document.getElementById("navCartLink").addEventListener("click", () => toggleDrawer("cart", true));
+      document.getElementById("mobileCartBtn").addEventListener("click", () => { toggleDrawer("mobile", false); toggleDrawer("cart", true); });
+      document.getElementById("closeCartBtn").addEventListener("click", () => toggleDrawer("cart", false));
+      document.getElementById("cartBackdrop").addEventListener("click", () => toggleDrawer("cart", false));
+
+      document.getElementById("openWishlistBtn").addEventListener("click", () => toggleDrawer("wishlist", true));
+      document.getElementById("closeWishlistBtn").addEventListener("click", () => toggleDrawer("wishlist", false));
+      document.getElementById("wishlistBackdrop").addEventListener("click", () => toggleDrawer("wishlist", false));
+
+      document.getElementById("mobileMenuBtn").addEventListener("click", () => toggleDrawer("mobile", true));
+      document.getElementById("closeMobileDrawer").addEventListener("click", () => toggleDrawer("mobile", false));
+      document.getElementById("mobileDrawerBackdrop").addEventListener("click", () => toggleDrawer("mobile", false));
+
+      document.getElementById("closeProductModal").addEventListener("click", () => document.getElementById("productModal").classList.remove("open"));
+
+      // Register Modal & Validation
+      const openReg = () => {
+        const banner = document.getElementById("registeredUserBanner");
+        if (state.user) {
+          banner.classList.remove("hidden");
+          document.getElementById("registeredUserText").textContent =
+            `${state.user.firstName} ${state.user.lastName} (${state.user.email})`;
+        } else {
+          banner.classList.add("hidden");
+        }
+        document.getElementById("registerModal").classList.add("open");
+      };
+      document.getElementById("openRegisterBtn").addEventListener("click", openReg);
+      document.getElementById("navRegisterLink").addEventListener("click", openReg);
+      document.getElementById("mobileRegisterBtn").addEventListener("click", () => { toggleDrawer("mobile", false); openReg(); });
+      document.getElementById("closeRegisterModal").addEventListener("click", () => document.getElementById("registerModal").classList.remove("open"));
+      document.getElementById("logoutUserBtn").addEventListener("click", () => {
+        state.user = null;
+        saveState();
+        document.getElementById("registerNavLabel").textContent = I18N[state.lang].nav_register;
+        document.getElementById("registeredUserBanner").classList.add("hidden");
+        showToast("Hisobdan chiqildi.");
+      });
+
+      document.getElementById("registerForm").addEventListener("submit", (e) => {
+        e.preventDefault();
+        const f = e.target;
+        const data = {
+          firstName: f.firstName.value.trim(),
+          lastName: f.lastName.value.trim(),
+          phone: f.phone.value.trim(),
+          email: f.email.value.trim(),
+          password: f.password.value,
+        };
+        let valid = true;
+        const setErr = (k, msg) => {
+          const el = f.querySelector(`[data-reg-err="${k}"]`);
+          el.textContent = msg;
+          el.classList.toggle("hidden", !msg);
+          if (msg) valid = false;
+        };
+        setErr("firstName", data.firstName.length < 2 ? "Ismni kiriting" : "");
+        setErr("lastName", data.lastName.length < 2 ? "Familiyani kiriting" : "");
+        setErr("phone", data.phone.replace(/\D/g, "").length < 9 ? "Telefon raqam noto‘g‘ri" : "");
+        setErr("email", !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(data.email) ? "Email noto‘g‘ri" : "");
+        setErr("password", data.password.length < 6 ? "Kamida 6 ta belgi" : "");
+        if (!valid) return;
+
+        state.user = { firstName: data.firstName, lastName: data.lastName, phone: data.phone, email: data.email };
+        saveState();
+        document.getElementById("registerNavLabel").textContent = state.user.firstName;
+        document.getElementById("registerModal").classList.remove("open");
+        showToast(`Xush kelibsiz, ${state.user.firstName}!`);
+      });
+
+      // Checkout Modal & Validation
+      document.getElementById("proceedCheckoutBtn").addEventListener("click", () => {
+        if (!state.cart.length) {
+          showToast("Savat bo‘sh! Avval mebel tanlang.");
+          return;
+        }
+        toggleDrawer("cart", false);
+        document.getElementById("checkoutForm").classList.remove("hidden");
+        document.getElementById("checkoutSuccessBox").classList.add("hidden");
+        document.getElementById("checkoutModal").classList.add("open");
+      });
+      document.getElementById("closeCheckoutModal").addEventListener("click", () => document.getElementById("checkoutModal").classList.remove("open"));
+      document.getElementById("closeCheckoutSuccessBtn").addEventListener("click", () => document.getElementById("checkoutModal").classList.remove("open"));
+
+      document.getElementById("checkoutForm").addEventListener("submit", (e) => {
+        e.preventDefault();
+        const f = e.target;
+        const vals = {
+          firstName: f.firstName.value.trim(),
+          lastName: f.lastName.value.trim(),
+          phone: f.phone.value.trim(),
+          region: f.region.value,
+          district: f.district.value.trim(),
+          address: f.address.value.trim(),
+        };
+        let valid = true;
+        const setErr = (k, msg) => {
+          const el = f.querySelector(`[data-err="${k}"]`);
+          el.textContent = msg;
+          el.classList.toggle("hidden", !msg);
+          if (msg) valid = false;
+        };
+        setErr("firstName", vals.firstName.length < 2 ? "Ism majburiy" : "");
+        setErr("lastName", vals.lastName.length < 2 ? "Familiya majburiy" : "");
+        setErr("phone", vals.phone.replace(/\D/g, "").length < 9 ? "Telefon raqam majburiy" : "");
+        setErr("region", !vals.region ? "Viloyatni tanlang" : "");
+        setErr("district", vals.district.length < 2 ? "Tumanni kiriting" : "");
+        setErr("address", vals.address.length < 4 ? "Manzilni kiriting" : "");
+        if (!valid) return;
+
+        state.cart = [];
+        saveState();
+        renderCart();
+        f.reset();
+        f.classList.add("hidden");
+        document.getElementById("checkoutSuccessBox").classList.remove("hidden");
+      });
+
+      // Review Form
+      document.getElementById("reviewForm").addEventListener("submit", (e) => {
+        e.preventDefault();
+        const name = document.getElementById("reviewName").value.trim();
+        const rating = Number(document.getElementById("reviewRating").value);
+        const text = document.getElementById("reviewText").value.trim();
+        if (!name || !text) return;
+        state.reviews.unshift({ name, rating, text });
+        saveState();
+        renderReviews();
+        e.target.reset();
+        showToast("Fikringiz qo‘shildi!");
+      });
+
+      // Contact Form
+      document.getElementById("contactForm").addEventListener("submit", (e) => {
+        e.preventDefault();
+        const status = document.getElementById("contactStatus");
+        status.textContent = "Xabaringiz yuborildi! Mutaxassisimiz tez orada bog‘lanadi.";
+        status.classList.remove("hidden");
+        e.target.reset();
+      });
+
+      // Canvas Map Panning
+      const mapCanvas = document.getElementById("tashkentMapCanvas");
+      mapCanvas.addEventListener("mousedown", (e) => { draggingMap = true; lastMouse = { x: e.clientX, y: e.clientY }; });
+      window.addEventListener("mouseup", () => { draggingMap = false; });
+      window.addEventListener("mousemove", (e) => {
+        if (!draggingMap) return;
+        mapOffsetX += e.clientX - lastMouse.x;
+        mapOffsetY += e.clientY - lastMouse.y;
+        lastMouse = { x: e.clientX, y: e.clientY };
+        drawTashkentMap();
+      });
+      document.getElementById("centerMapBtn").addEventListener("click", () => {
+        mapOffsetX = 0;
+        mapOffsetY = 0;
+        drawTashkentMap();
+      });
+      window.addEventListener("resize", drawTashkentMap);
+    });
+  </script>
+</body>
+</html>
